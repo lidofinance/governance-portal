@@ -343,5 +343,74 @@
       "scheduledAt": 1792674959,
       "status": 3
     }
+  },
+  "16": {
+    "proposalSubmittedEvent": {
+      "eventName": "ProposalSubmitted",
+      "args": {
+        "proposerAccount": "0x2e59A20f205bB85a89C53f1936454680651E618e",
+        "proposalId": "16",
+        "metadata": "Enable CMv2 top-up allocation controls, consolidation migration and Curated Verifier for consolidated validators"
+      },
+      "blockNumber": "26478204",
+      "blockTimestamp": "0x6b0442d7",
+      "blockHash": "0x1765a8fa3253bda98f01b4b3640630d07b62add7bd742473b8a14e3c37f40626",
+      "transactionHash": "0x5cbcc3f45567207bb7b0cfe79a955d1dc2b92de6ea20033afcd583d4b70d1f4a",
+      "transactionIndex": 19,
+      "logIndex": 235,
+      "address": "0xc1db28b3301331277e307fdcff8de28242a4486e",
+      "topics": [
+        "0x232ce03ddb9384ef5aeb6333cad16b1c7e68e1977e0e6e5a3666e934569a15fc",
+        "0x0000000000000000000000002e59a20f205bb85a89c53f1936454680651e618e",
+        "0x0000000000000000000000000000000000000000000000000000000000000010"
+      ],
+      "data": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000070456e61626c6520434d763220746f702d757020616c6c6f636174696f6e20636f6e74726f6c732c20636f6e736f6c69646174696f6e206d6967726174696f6e20616e64204375726174656420566572696669657220666f7220636f6e736f6c6964617465642076616c696461746f727300000000000000000000000000000000",
+      "removed": false
+    },
+    "proposalScheduledEvent": {
+      "eventName": "ProposalScheduled",
+      "args": {
+        "id": "16"
+      },
+      "blockNumber": "26499772",
+      "blockTimestamp": "0x6b0838a7",
+      "blockHash": "0x1430aa2b08349cdd93bfcbbabf267f3355dff419869dd51e07e06252efa64384",
+      "transactionHash": "0x56d545e7f3393ed802e4407c12c51feac650895861b0f50e854a9a586f579f77",
+      "transactionIndex": 174,
+      "logIndex": 414,
+      "address": "0xce0425301c85c5ea2a0873a2dee44d78e02d2316",
+      "topics": [
+        "0x8b9c2cfee0d20895490bae51f33d88197032bb221b15e360155508136257569a",
+        "0x0000000000000000000000000000000000000000000000000000000000000010"
+      ],
+      "data": "0x",
+      "removed": false
+    },
+    "proposalExecutedEvent": {
+      "eventName": "ProposalExecuted",
+      "args": {
+        "id": "16"
+      },
+      "address": "0xce0425301c85c5ea2a0873a2dee44d78e02d2316",
+      "topics": [
+        "0x712ae1383f79ac853f8d882153778e0260ef8f03b504e2866e0593e04d2b291f",
+        "0x0000000000000000000000000000000000000000000000000000000000000010"
+      ],
+      "data": "0x",
+      "blockNumber": "26506947",
+      "transactionHash": "0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261",
+      "transactionIndex": 5,
+      "blockHash": "0x5a87a1936b56096ecb9ed5f65149183ec533c8c0cd663443dc64e5f00ce78f81",
+      "logIndex": 86,
+      "removed": false,
+      "blockTimestamp": 1795787363
+    },
+    "details": {
+      "id": "16",
+      "executor": "0x23E0B465633FF5178808F4A75186E2F2F9537021",
+      "submittedAt": 1795441367,
+      "scheduledAt": 1795700903,
+      "status": 3
+    }
   }
 }
