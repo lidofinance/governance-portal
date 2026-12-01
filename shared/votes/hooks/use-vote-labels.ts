@@ -45,6 +45,7 @@ export const useVoteLabels = () => {
       return labels;
     },
     staleTime: 90 * 1000,
+    refetchOnMount: true,
   });
 };
 
