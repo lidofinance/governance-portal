@@ -68,7 +68,7 @@ export const useActiveVotes = ({ limit, shouldGetActive = true }: Props) => {
 
   return {
     data: query.data,
-    isFetching: query.isFetching,
+    isFetching: query.isFetching || isLabelsLoading,
     isLoading: query.isLoading || isLabelsLoading,
   };
 };

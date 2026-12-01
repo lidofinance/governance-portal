@@ -57,8 +57,8 @@ export const VoteItem = ({
     enabled: !!cid && isVerified,
   });
 
-  // useQuery returns cached data even when disabled, so the description may
-  // already be here from the vote page. Ignore it for non-verified votes.
+  // useQuery returns cached data even when disabled, and other components
+  // share the [cid] key. Ignore it for non-verified votes.
   const trimmedData = isVerified ? trimStart(data) : '';
 
   const metadataText = (description ?? '')

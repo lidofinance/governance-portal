@@ -56,6 +56,25 @@
   },
   {
     "type": "function",
+    "name": "getVoteLabel",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "label",
+        "type": "uint8",
+        "internalType": "enum VoteLabels.Label"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "getVoteLabels",
     "inputs": [
       {
@@ -93,22 +112,21 @@
   },
   {
     "type": "function",
-    "name": "voteLabelOf",
+    "name": "setVoteLabels",
     "inputs": [
       {
-        "name": "voteId",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "outputs": [
+        "name": "voteIds",
+        "type": "uint256[]",
+        "internalType": "uint256[]"
+      },
       {
         "name": "label",
         "type": "uint8",
         "internalType": "enum VoteLabels.Label"
       }
     ],
-    "stateMutability": "view"
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
     "type": "event",

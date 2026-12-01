@@ -34,6 +34,15 @@ export const voteLabelsAbi = [
   },
   {
     type: 'function',
+    inputs: [{ name: 'voteId', internalType: 'uint256', type: 'uint256' }],
+    name: 'getVoteLabel',
+    outputs: [
+      { name: 'label', internalType: 'enum VoteLabels.Label', type: 'uint8' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
     inputs: [{ name: 'voteIds', internalType: 'uint256[]', type: 'uint256[]' }],
     name: 'getVoteLabels',
     outputs: [
@@ -57,12 +66,13 @@ export const voteLabelsAbi = [
   },
   {
     type: 'function',
-    inputs: [{ name: 'voteId', internalType: 'uint256', type: 'uint256' }],
-    name: 'voteLabelOf',
-    outputs: [
+    inputs: [
+      { name: 'voteIds', internalType: 'uint256[]', type: 'uint256[]' },
       { name: 'label', internalType: 'enum VoteLabels.Label', type: 'uint8' },
     ],
-    stateMutability: 'view',
+    name: 'setVoteLabels',
+    outputs: [],
+    stateMutability: 'nonpayable',
   },
   {
     type: 'event',

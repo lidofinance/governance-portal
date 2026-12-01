@@ -72,6 +72,7 @@ export const SettingsForm = () => {
       try {
         const testClient = createPublicClient({
           transport: http(rpcUrl),
+          ccipRead: false,
         });
 
         const networkChainId = await testClient.getChainId();

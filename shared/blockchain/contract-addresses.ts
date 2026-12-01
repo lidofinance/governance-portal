@@ -255,9 +255,10 @@ export const AragonVoting: ChainAddressMap = {
 };
 
 export const VoteLabels: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x8dB97fbb4d7468c264DA42F0544c53bACCBD0a42',
   [CHAINS.Hoodi]: {
-    actual: '0x7A064D94B4C8c3249552d426BD04b46DF15DE446',
-    test: '0x8dB97fbb4d7468c264DA42F0544c53bACCBD0a42',
+    actual: '0x6CEece915Ca2745c172Dcf446ff36D8e7fD46c7c',
+    test: '0x264aEc065Ce1598642bd93479E384D7Ce277Bb8c',
   },
 };
 
