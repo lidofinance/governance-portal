@@ -42,8 +42,6 @@ export const getErrorMessage = (error: unknown): ErrorMessage => {
       }
     }
     // intentional fallthrough
-    case 3:
-    case 'UNPREDICTABLE_GAS_LIMIT':
     case 'INSUFFICIENT_FUNDS':
       return ErrorMessage.NOT_ENOUGH_ETHER;
     case 'INVALID_SIGNATURE':

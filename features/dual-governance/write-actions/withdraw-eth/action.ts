@@ -16,8 +16,9 @@ export const useWithdrawEthAction = ({ onConfirm, onRetry }: ActionArgs) => {
   const sendWithdrawTx = useWithdrawEthTxSender();
   const waitForTx = useTxConfirmation();
 
-  return useCallback(
+  const withdrawEth = useCallback(
     async (args: EscrowActionWithEthArgs) => {
+      const retry = onRetry ?? (() => withdrawEth(args));
       try {
         invariant(address, 'address must be presented');
 
@@ -37,7 +38,7 @@ export const useWithdrawEthAction = ({ onConfirm, onRetry }: ActionArgs) => {
         if (response.status === 'reverted') {
           txModalStages.failed(
             new Error('Failed to withdraw, please, try again.'),
-            onRetry,
+            retry,
           );
           return false;
         }
@@ -47,7 +48,7 @@ export const useWithdrawEthAction = ({ onConfirm, onRetry }: ActionArgs) => {
         return true;
       } catch (error) {
         console.warn(error);
-        txModalStages.failed(error, onRetry);
+        txModalStages.failed(error, retry);
         return false;
       }
     },
@@ -61,4 +62,6 @@ export const useWithdrawEthAction = ({ onConfirm, onRetry }: ActionArgs) => {
       waitForTx,
     ],
   );
+
+  return withdrawEth;
 };

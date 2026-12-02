@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import type { Address } from 'viem';
 import invariant from 'tiny-invariant';
 import { useClaimCustomNftTxModal } from './modal-stages';
 import { useClaimCustomNftTxSend } from './tx-sender';
@@ -16,8 +17,12 @@ export const useClaimCustomNftAction = () => {
   const withdrawalQueueContract = useReadContract(WithdrawalQueue);
   const { historicalEscrowAddresses, rageQuitAddress } = useEscrowContext();
 
-  return useCallback(
-    async (selectedNftIds: string[]) => {
+  const claimCustomNft = useCallback(
+    async (
+      selectedNftIds: string[],
+      _escrowAddress?: Address,
+      onSuccess?: () => void,
+    ): Promise<boolean> => {
       try {
         invariant(selectedNftIds, 'NFT IDs are required');
         invariant(
@@ -66,13 +71,16 @@ export const useClaimCustomNftAction = () => {
 
         if (isMultisig) {
           txModalStages.successMultisig();
+          onSuccess?.();
           return true;
         }
 
         const response = await waitForTx(txHash);
 
         if (response.status === 'reverted') {
-          txModalStages.failureStage();
+          txModalStages.failed(new Error('Transaction reverted'), () =>
+            claimCustomNft(selectedNftIds, _escrowAddress, onSuccess),
+          );
           return false;
         }
 
@@ -80,6 +88,7 @@ export const useClaimCustomNftAction = () => {
           txHash,
           selectedNftIds,
         });
+        onSuccess?.();
 
         return true;
       } catch (error) {
@@ -88,7 +97,9 @@ export const useClaimCustomNftAction = () => {
           `Error executing 'execute' for NFT #${selectedNftIds}`,
           error,
         );
-        txModalStages.failureStage();
+        txModalStages.failed(error, () =>
+          claimCustomNft(selectedNftIds, _escrowAddress, onSuccess),
+        );
         return false;
       }
     },
@@ -102,4 +113,6 @@ export const useClaimCustomNftAction = () => {
       rageQuitAddress,
     ],
   );
+
+  return claimCustomNft;
 };

@@ -19,8 +19,9 @@ export const useRevokeTokensAction = ({ onConfirm, onRetry }: ActionArgs) => {
   const waitForTx = useTxConfirmation();
   const { refetchAll } = useRefetchEscrowData();
 
-  return useCallback(
+  const revokeTokens = useCallback(
     async (args: EscrowActionArgs) => {
+      const retry = onRetry ?? (() => revokeTokens(args));
       try {
         invariant(address, 'address must be presented');
         // invariant(
@@ -47,7 +48,7 @@ export const useRevokeTokensAction = ({ onConfirm, onRetry }: ActionArgs) => {
         if (response.status === 'reverted') {
           txModalStages.failed(
             new Error('Failed to revoke, please, try again.'),
-            onRetry,
+            retry,
           );
           return false;
         }
@@ -58,7 +59,7 @@ export const useRevokeTokensAction = ({ onConfirm, onRetry }: ActionArgs) => {
         return true;
       } catch (error) {
         console.warn(error);
-        txModalStages.failed(error, onRetry);
+        txModalStages.failed(error, retry);
         return false;
       }
     },
@@ -73,4 +74,6 @@ export const useRevokeTokensAction = ({ onConfirm, onRetry }: ActionArgs) => {
       onRetry,
     ],
   );
+
+  return revokeTokens;
 };

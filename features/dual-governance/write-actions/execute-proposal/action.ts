@@ -23,7 +23,7 @@ export const useExecuteProposalAction = ({
   const processEmergencyExecuteProposal = useEmergencyExecuteProposalTxSend();
   const waitForTx = useTxConfirmation();
 
-  return useCallback(
+  const executeProposal = useCallback(
     async (id: number) => {
       try {
         invariant(id, 'Proposal ID is required');
@@ -44,7 +44,9 @@ export const useExecuteProposalAction = ({
         const response = await waitForTx(txHash);
 
         if (response.status === 'reverted') {
-          txModalStages.failureStage();
+          txModalStages.failed(new Error('Transaction reverted'), () =>
+            executeProposal(id),
+          );
           return false;
         }
 
@@ -57,7 +59,7 @@ export const useExecuteProposalAction = ({
       } catch (error) {
         console.warn(error);
         console.warn(`Error executing 'execute' for proposal: ${id}`, error);
-        txModalStages.failureStage();
+        txModalStages.failed(error, () => executeProposal(id));
         return false;
       }
     },
@@ -71,4 +73,6 @@ export const useExecuteProposalAction = ({
       onConfirm,
     ],
   );
+
+  return executeProposal;
 };
