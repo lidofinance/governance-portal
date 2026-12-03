@@ -119,6 +119,15 @@ export const FACTORIES = defineFactories({
       [CHAINS.Hoodi]: '0xca22a45A392d201EaaE540Fb12cA360Db9d847B2',
     },
   },
+  ExecuteTreasuryRoleTransactions: {
+    startable: true,
+    abi: abi.executeTreasuryRoleTransactionsAbi,
+    displayName: 'Execute treasury role transactions',
+    tags: ['Treasury'],
+    addresses: {
+      [CHAINS.Hoodi]: '0x56B441A7f5dB710B70cb82D8AC74D45620cb208B',
+    },
+  },
   LOLLDOTopUp: {
     startable: true,
     abi: abi.topUpWithLimitsAbi,
