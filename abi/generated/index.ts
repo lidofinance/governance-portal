@@ -77,6 +77,7 @@ export * from './EvmTopUpRewardPrograms';
 export * from './EvmUpdateGroupsShareLimit';
 export * from './EvmUpdateStakingModuleShareLimits';
 export * from './EvmUpdateVaultsFeesInOperatorGrid';
+export * from './ExecuteTreasuryRoleTransactions';
 export * from './ExecutionLayerRewardsVault';
 export * from './ExitPenalties';
 export * from './Finance';
