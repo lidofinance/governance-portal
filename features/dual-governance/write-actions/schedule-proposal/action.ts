@@ -14,7 +14,7 @@ export const useScheduleProposalAction = ({ onConfirm }: ActionArgs) => {
   const processScheduleProposal = useScheduleProposalTxSend();
   const waitForTx = useTxConfirmation();
 
-  return useCallback(
+  const scheduleProposal = useCallback(
     async (id: number) => {
       try {
         invariant(id, 'Proposal ID is required');
@@ -33,7 +33,9 @@ export const useScheduleProposalAction = ({ onConfirm }: ActionArgs) => {
         const response = await waitForTx(txHash);
 
         if (response.status === 'reverted') {
-          txModalStages.failureStage();
+          txModalStages.failed(new Error('Transaction reverted'), () =>
+            scheduleProposal(id),
+          );
           return false;
         }
 
@@ -49,10 +51,12 @@ export const useScheduleProposalAction = ({ onConfirm }: ActionArgs) => {
           `Error executing 'scheduleProposal' for proposal: ${id}`,
           error,
         );
-        txModalStages.failureStage();
+        txModalStages.failed(error, () => scheduleProposal(id));
         return false;
       }
     },
     [txModalStages, isMultisig, processScheduleProposal, waitForTx, onConfirm],
   );
+
+  return scheduleProposal;
 };

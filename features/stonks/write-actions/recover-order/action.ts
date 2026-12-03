@@ -21,7 +21,8 @@ export const useRecoverOrderAction = ({
   const sendRecoverOrderTx = useRecoverOrderTxSender(orderAddress);
   const waitForTx = useTxConfirmation();
 
-  return useCallback(async () => {
+  const recoverOrder = useCallback(async () => {
+    const retry = onRetry ?? (() => recoverOrder());
     try {
       txModalStages.sign();
       const txHash = await sendRecoverOrderTx();
@@ -36,7 +37,7 @@ export const useRecoverOrderAction = ({
       const response = await waitForTx(txHash);
 
       if (response.status === 'reverted') {
-        txModalStages.failed(new Error(`Failed to recover order`), onRetry);
+        txModalStages.failed(new Error(`Failed to recover order`), retry);
         return false;
       }
 
@@ -46,7 +47,7 @@ export const useRecoverOrderAction = ({
       return true;
     } catch (error) {
       console.warn(error);
-      txModalStages.failed(error, onRetry);
+      txModalStages.failed(error, retry);
       return false;
     }
   }, [
@@ -57,4 +58,6 @@ export const useRecoverOrderAction = ({
     onConfirm,
     onRetry,
   ]);
+
+  return recoverOrder;
 };

@@ -16,7 +16,7 @@ export const useObjectMotionAction = () => {
   const queryClient = useQueryClient();
   const { chainId } = useLidoSDK();
 
-  return useCallback(
+  const objectMotion = useCallback(
     async (motionId: bigint) => {
       try {
         txModalStages.sign(motionId);
@@ -48,7 +48,7 @@ export const useObjectMotionAction = () => {
 
         txModalStages.success(motionId, txHash);
       } catch (error) {
-        txModalStages.failed(error);
+        txModalStages.failed(error, () => objectMotion(motionId));
       }
     },
     [
@@ -60,4 +60,6 @@ export const useObjectMotionAction = () => {
       chainId,
     ],
   );
+
+  return objectMotion;
 };
