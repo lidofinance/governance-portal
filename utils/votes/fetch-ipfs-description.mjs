@@ -8,6 +8,7 @@ const MAX_BYTES = 32_000;
 
 // Keep in sync with utils/get-ipfs-url.ts.
 const getIpfsUrls = (cid) => [
+  `https://ipfs-primary-cluster.lido.fi/ipfs/${cid}`,
   `https://ipfs.filebase.io/ipfs/${cid}`,
   `https://gateway.pinata.cloud/ipfs/${cid}`,
 ];
