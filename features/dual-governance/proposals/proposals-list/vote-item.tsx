@@ -20,7 +20,7 @@ import { useQuery } from '@tanstack/react-query';
 import { VoteMarkdown } from 'shared/components/vote-markdown';
 import { WarningIconTransparent } from 'shared/components/icons';
 import { getContractName } from 'utils/get-contract-name';
-import { useIsVoteApproved } from 'shared/votes/hooks/use-is-vote-approved';
+import { useVoteLabel, VoteLabel } from 'shared/votes/hooks/use-vote-labels';
 
 type Props = {
   script: string;
@@ -46,7 +46,7 @@ export const VoteItem = ({
 }: Props) => {
   const { chainId } = useLidoSDK();
 
-  const isApproved = useIsVoteApproved(proposalId);
+  const isVerified = useVoteLabel(proposalId) === VoteLabel.Verified;
 
   const cid = description?.match(REGEX_LIDO_VOTE_CID)?.[1] || null;
 
@@ -54,19 +54,19 @@ export const VoteItem = ({
     queryKey: [cid],
     queryFn: async () =>
       await fetcherIPFS(cid || '', VOTE_DESCRIPTION_MAX_BYTES),
-    enabled: !!cid && isApproved,
+    enabled: !!cid && isVerified,
   });
 
-  // useQuery returns cached data even when disabled, so the description may
-  // already be here from the vote page. Ignore it for non-approved votes.
-  const trimmedData = isApproved ? trimStart(data) : '';
+  // useQuery returns cached data even when disabled, and other components
+  // share the [cid] key. Ignore it for non-verified votes.
+  const trimmedData = isVerified ? trimStart(data) : '';
 
   const metadataText = (description ?? '')
     .replace(REGEX_LIDO_VOTE_CID, '')
     .trim();
   const descriptionLines = metadataText ? metadataText.split('\n') : [];
 
-  const { decoded } = useDecodedScript(isApproved ? script : '');
+  const { decoded } = useDecodedScript(isVerified ? script : '');
 
   const isUnknownContractCalled =
     !!decoded &&

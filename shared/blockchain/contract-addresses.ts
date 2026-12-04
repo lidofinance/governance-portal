@@ -254,6 +254,14 @@ export const AragonVoting: ChainAddressMap = {
   },
 };
 
+export const VoteLabels: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x8dB97fbb4d7468c264DA42F0544c53bACCBD0a42',
+  [CHAINS.Hoodi]: {
+    actual: '0x6CEECe915Ca2745c172dCF446FF36d8e7fD46C7C',
+    test: '0x264aEc065Ce1598642bd93479E384D7Ce277Bb8c',
+  },
+};
+
 export const DualGovernance: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xc1db28b3301331277e307fdcff8de28242a4486e',
   [CHAINS.Hoodi]: {
