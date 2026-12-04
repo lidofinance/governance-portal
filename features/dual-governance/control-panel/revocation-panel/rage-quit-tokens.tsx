@@ -27,6 +27,7 @@ type Props = {
   claimNFTs: (
     selectedNftIds: string[],
     escrowAddress: Address,
+    onSuccess?: () => void,
   ) => Promise<boolean | undefined>;
   withdrawalQueueContract: any;
 };
@@ -182,10 +183,7 @@ export const RageQuitTokens = ({
       openModal({
         onConfirm: async (selectedNftIds) => {
           invariant(selectedNftIds?.length, 'ids must be presented');
-          const success = await claimNFTs(selectedNftIds, escrowAddress);
-          if (success) {
-            refreshNftStatus();
-          }
+          await claimNFTs(selectedNftIds, escrowAddress, refreshNftStatus);
         },
         actionLabel: 'Claim',
         unstETHRecords: [...claimableUnstETHRecords],

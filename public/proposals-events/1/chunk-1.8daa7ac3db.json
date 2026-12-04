@@ -391,19 +391,19 @@
       "args": {
         "id": "16"
       },
+      "blockNumber": "26506947",
+      "blockTimestamp": 1795787363,
+      "blockHash": "0x5a87a1936b56096ecb9ed5f65149183ec533c8c0cd663443dc64e5f00ce78f81",
+      "transactionHash": "0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261",
+      "transactionIndex": 5,
+      "logIndex": 86,
       "address": "0xce0425301c85c5ea2a0873a2dee44d78e02d2316",
       "topics": [
         "0x712ae1383f79ac853f8d882153778e0260ef8f03b504e2866e0593e04d2b291f",
         "0x0000000000000000000000000000000000000000000000000000000000000010"
       ],
       "data": "0x",
-      "blockNumber": "26506947",
-      "transactionHash": "0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261",
-      "transactionIndex": 5,
-      "blockHash": "0x5a87a1936b56096ecb9ed5f65149183ec533c8c0cd663443dc64e5f00ce78f81",
-      "logIndex": 86,
-      "removed": false,
-      "blockTimestamp": 1795787363
+      "removed": false
     },
     "details": {
       "id": "16",

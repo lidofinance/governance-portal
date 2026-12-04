@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
+import invariant from 'tiny-invariant';
 import {
   useInfiniteQuery,
   useQuery,
@@ -18,6 +19,7 @@ import {
   useFlaggedVoteIds,
   useVoteLabels,
 } from 'shared/votes/hooks/use-vote-labels';
+import { useHistoricalVoteDurations } from 'shared/votes/hooks/use-historical-vote-durations';
 
 const PAGE_SIZE = 5;
 const DASHBOARD_VOTES_KEY = 'dashboard-votes';
@@ -37,6 +39,8 @@ export const useVoteDashboard = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [syncedFromUrl, setSyncedFromUrl] = useState(false);
   const debouncedQuery = useDebounce(searchQuery, 400);
+
+  const historicalVoteDurations = useHistoricalVoteDurations();
 
   useEffect(() => {
     if (!router.isReady) {
@@ -86,6 +90,12 @@ export const useVoteDashboard = () => {
     },
     staleTime: Infinity,
   });
+
+  const getVoteDurations = (voteId: number) => {
+    invariant(votingInfo.data, 'Voting info is not available');
+
+    return historicalVoteDurations.getDurations(voteId) ?? votingInfo.data;
+  };
 
   const totalVotes = votingInfo.data?.votesLength ?? 0;
 
@@ -216,7 +226,6 @@ export const useVoteDashboard = () => {
     isFiltering,
     isSettling,
     filteredCount: filteredIds.length,
-    info,
     votesList: loadedVotes,
     showSkeletons,
     hasNextPage: votes.hasNextPage,
@@ -224,5 +233,7 @@ export const useVoteDashboard = () => {
     fetchNextPage: votes.fetchNextPage,
     refetch: votes.refetch,
     error: votes.error || votingInfo.error || labelsError,
+    getVoteDurations,
+    isEndDateKnown: historicalVoteDurations.isAvailable,
   };
 };

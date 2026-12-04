@@ -4,7 +4,6 @@ import {
   useTransactionModalStage,
 } from 'shared/blockchain/transaction-modal/hooks/use-transaction-modal-stage';
 import {
-  TxStageFail,
   TxStagePending,
   TxStageSuccess,
   TxStageSign,
@@ -43,7 +42,6 @@ const getTxModalStagesClaimCustomNft = (
         showEtherscan
       />,
     ),
-  failureStage: () => transitStage(<TxStageFail />),
 });
 
 export const useClaimCustomNftTxModal = () => {

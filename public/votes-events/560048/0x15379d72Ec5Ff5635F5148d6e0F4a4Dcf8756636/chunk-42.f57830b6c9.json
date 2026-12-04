@@ -481,5 +481,62 @@
         "voter": "0x9a9B0b60842051a2ED51407b179f35Ac37f262F3"
       }
     ]
+  },
+  "429": {
+    "description": null,
+    "executeVoteEvent": null,
+    "startVoteEvent": {
+      "args": {
+        "creator": "0x15a88E1fB2e6D43E6E1eAE2f9c6518e8a0E5E4E5",
+        "metadata": "Test vote",
+        "voteId": "429"
+      },
+      "blockNumber": "4131851",
+      "transactionHash": "0xf6fce14f3409b6789cc43c5488dfdeefedeae46f442200bba991a64ef23c9d7f"
+    },
+    "voteDetails": {
+      "canExecute": true,
+      "executed": false,
+      "id": 429,
+      "minAcceptQuorum": "50000000000000000",
+      "nay": "0",
+      "open": false,
+      "phase": 2,
+      "script": "0x00000001",
+      "snapshotBlock": "4131850",
+      "startDate": "1796205828",
+      "supportRequired": "500000000000000000",
+      "votingPower": "1000000000000000000000000",
+      "yea": "60076195834325396825394"
+    },
+    "voteEvents": [
+      {
+        "delegatedVotes": [
+          {
+            "stake": "60000000000000000000000",
+            "supports": true,
+            "voter": "0x3052Bc916De361395d7D67c3Cf710D0AcA154670"
+          },
+          {
+            "stake": "2020983796296296296",
+            "supports": true,
+            "voter": "0x55f2A98125A2984345018E74c1A975e396Ad4B7F"
+          },
+          {
+            "stake": "979016203703703704",
+            "supports": true,
+            "voter": "0x5a01f64e6427cC8ffA1d1745Ab137b3BAC9D4210"
+          }
+        ],
+        "stake": "60003000000000000000000",
+        "supports": true,
+        "voter": "0x9a9B0b60842051a2ED51407b179f35Ac37f262F3"
+      },
+      {
+        "stake": "73195834325396825394",
+        "supports": true,
+        "voter": "0x9a9B0b60842051a2ED51407b179f35Ac37f262F3"
+      }
+    ]
   }
 }
