@@ -36,6 +36,7 @@ export * from './CompositePostRebaseBeaconReceiver';
 export * from './ConsolidationBus';
 export * from './ConsolidationGateway';
 export * from './ConsolidationMigrator';
+export * from './CoreAccounting';
 export * from './CreateOrUpdateOperatorGroup';
 export * from './CuratedModule';
 export * from './CuratedVerifier';

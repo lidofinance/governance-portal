@@ -16,7 +16,7 @@ export const useCancelMotionAction = () => {
   const queryClient = useQueryClient();
   const { chainId } = useLidoSDK();
 
-  return useCallback(
+  const cancelMotion = useCallback(
     async (motionId: bigint) => {
       try {
         txModalStages.sign(motionId);
@@ -42,7 +42,7 @@ export const useCancelMotionAction = () => {
 
         txModalStages.success(motionId, txHash);
       } catch (error) {
-        txModalStages.failed(error);
+        txModalStages.failed(error, () => cancelMotion(motionId));
       }
     },
     [
@@ -54,4 +54,6 @@ export const useCancelMotionAction = () => {
       chainId,
     ],
   );
+
+  return cancelMotion;
 };

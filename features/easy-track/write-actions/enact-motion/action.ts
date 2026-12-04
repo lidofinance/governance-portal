@@ -17,7 +17,7 @@ export const useEnactMotionAction = () => {
   const queryClient = useQueryClient();
   const { chainId } = useLidoSDK();
 
-  return useCallback(
+  const enactMotion = useCallback(
     async (motionId: bigint, calldata: Hex) => {
       try {
         txModalStages.sign(motionId);
@@ -43,7 +43,7 @@ export const useEnactMotionAction = () => {
 
         txModalStages.success(motionId, txHash);
       } catch (error) {
-        txModalStages.failed(error);
+        txModalStages.failed(error, () => enactMotion(motionId, calldata));
       }
     },
     [
@@ -55,4 +55,6 @@ export const useEnactMotionAction = () => {
       chainId,
     ],
   );
+
+  return enactMotion;
 };

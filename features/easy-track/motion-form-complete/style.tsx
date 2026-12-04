@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 import { Text } from 'shared/components/text';
-import { Loader } from '@lidofinance/lido-ui';
 import { TxStatus } from 'shared/blockchain/types';
 
 export const Hash = styled(Text).attrs({
@@ -39,10 +38,4 @@ export const Status = styled.span<StatusProps>`
       : status === 'success'
         ? theme.colors.success
         : theme.colors.error};
-`;
-
-export const StatusLoader = styled(Loader).attrs({ size: 'small' })`
-  position: relative;
-  top: 1px;
-  margin-left: 7px;
 `;

@@ -24,6 +24,8 @@ import { useTxConfirmation } from 'shared/hooks/use-tx-conformation';
 import { useIsContract } from 'shared/blockchain/hooks/use-is-contract';
 import { getMotionCategoryTags } from '@easy-track/utils/get-motion-category-tags';
 import { Badge } from 'shared/components/badge';
+import { useModalActions } from 'providers/modal-provider';
+import { TransactionModal } from 'shared/blockchain/transaction-modal/transaction-modal';
 
 type Props = {
   onComplete: (txHash: Hex) => void;
@@ -48,6 +50,7 @@ export const StartMotion = ({ onComplete }: Props) => {
   const { address } = useAccount();
   const rpcUrl = useRpcUrl();
   const { txModalStages } = useTxModalMotion();
+  const { closeModal } = useModalActions();
   const waitForTx = useTxConfirmation();
   const { data: isMultisig } = useIsContract();
   const queryClient = useQueryClient();
@@ -98,6 +101,7 @@ export const StartMotion = ({ onComplete }: Props) => {
 
         if (extraValidationError) {
           ToastError(extraValidationError, {});
+          closeModal(TransactionModal);
           return;
         }
 
@@ -123,7 +127,9 @@ export const StartMotion = ({ onComplete }: Props) => {
         const receipt = await waitForTx(txHash);
 
         if (receipt.status === 'reverted') {
-          txModalStages.failed(new Error('Transaction was reverted'));
+          txModalStages.failed(new Error('Transaction was reverted'), () =>
+            handleSubmit(formData),
+          );
           return;
         }
 
@@ -139,7 +145,7 @@ export const StartMotion = ({ onComplete }: Props) => {
           ...getDefaultFormPartsData(),
         });
       } catch (error) {
-        txModalStages.failed(error);
+        txModalStages.failed(error, () => handleSubmit(formData));
       } finally {
         setSubmitting(false);
       }
@@ -156,6 +162,7 @@ export const StartMotion = ({ onComplete }: Props) => {
       queryClient,
       rpcProvider,
       txModalStages,
+      closeModal,
       waitForTx,
     ],
   );

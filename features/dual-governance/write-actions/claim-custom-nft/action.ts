@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import type { Address } from 'viem';
 import invariant from 'tiny-invariant';
 import { useClaimCustomNftTxModal } from './modal-stages';
 import { useClaimCustomNftTxSend } from './tx-sender';
@@ -14,10 +15,14 @@ export const useClaimCustomNftAction = () => {
   const processClaimCustomNft = useClaimCustomNftTxSend();
   const waitForTx = useTxConfirmation();
   const withdrawalQueueContract = useReadContract(WithdrawalQueue);
-  const { historicalEscrowAddresses } = useEscrowContext();
+  const { historicalEscrowAddresses, rageQuitAddress } = useEscrowContext();
 
-  return useCallback(
-    async (selectedNftIds: string[]) => {
+  const claimCustomNft = useCallback(
+    async (
+      selectedNftIds: string[],
+      _escrowAddress?: Address,
+      onSuccess?: () => void,
+    ): Promise<boolean> => {
       try {
         invariant(selectedNftIds, 'NFT IDs are required');
         invariant(
@@ -42,10 +47,12 @@ export const useClaimCustomNftAction = () => {
         const nftOwner = nftStatus[0].owner;
 
         // Verify the NFT owner is a RageQuit escrow address
-        const isOwnerRageQuitEscrow = historicalEscrowAddresses.some(
-          (escrowAddress) =>
-            escrowAddress.toLowerCase() === nftOwner.toLowerCase(),
-        );
+        const isOwnerRageQuitEscrow =
+          rageQuitAddress?.toLowerCase() === nftOwner.toLowerCase() ||
+          historicalEscrowAddresses.some(
+            (escrowAddress) =>
+              escrowAddress.toLowerCase() === nftOwner.toLowerCase(),
+          );
 
         if (!isOwnerRageQuitEscrow) {
           throw new Error('NFT owner is not a RageQuit escrow address');
@@ -64,13 +71,16 @@ export const useClaimCustomNftAction = () => {
 
         if (isMultisig) {
           txModalStages.successMultisig();
+          onSuccess?.();
           return true;
         }
 
         const response = await waitForTx(txHash);
 
         if (response.status === 'reverted') {
-          txModalStages.failureStage();
+          txModalStages.failed(new Error('Transaction reverted'), () =>
+            claimCustomNft(selectedNftIds, _escrowAddress, onSuccess),
+          );
           return false;
         }
 
@@ -78,6 +88,7 @@ export const useClaimCustomNftAction = () => {
           txHash,
           selectedNftIds,
         });
+        onSuccess?.();
 
         return true;
       } catch (error) {
@@ -86,7 +97,9 @@ export const useClaimCustomNftAction = () => {
           `Error executing 'execute' for NFT #${selectedNftIds}`,
           error,
         );
-        txModalStages.failureStage();
+        txModalStages.failed(error, () =>
+          claimCustomNft(selectedNftIds, _escrowAddress, onSuccess),
+        );
         return false;
       }
     },
@@ -97,6 +110,9 @@ export const useClaimCustomNftAction = () => {
       waitForTx,
       withdrawalQueueContract,
       historicalEscrowAddresses,
+      rageQuitAddress,
     ],
   );
+
+  return claimCustomNft;
 };
