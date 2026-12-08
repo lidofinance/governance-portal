@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { Block, InlineLoader } from '@lidofinance/lido-ui';
 import { Text } from 'shared/components/text';
 import { devicesHeaderMedia } from 'styles/global';
+import { Badge } from 'shared/components/badge';
 
 export const ProposalListItemWrapper = styled(Block)`
   font-size: 26px;
@@ -207,8 +208,25 @@ export const ProposalsListWrapper = styled.section`
   }
 `;
 
+export const VotesErrorWrapper = styled.div`
+  margin-top: ${({ theme }) => theme.spaceMap.xl}px;
+
+  & > * {
+    margin-bottom: 0;
+  }
+`;
+
 export const VoteStatusWrapper = styled.div`
   align-self: flex-start;
+`;
+
+export const UnverifiedBadge = styled(Badge)`
+  && {
+    margin-bottom: 8px;
+    padding: 6px 20px 6px 14px;
+    font-size: 15px;
+    line-height: 27px;
+  }
 `;
 
 export const ProposalSearchItemWrapper = styled.div`

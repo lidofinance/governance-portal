@@ -16,7 +16,8 @@ export const useActiveVotes = ({ limit, shouldGetActive = true }: Props) => {
   const { chainId, rpcProvider } = useLidoSDK();
   const { useLocalCache } = useConfig().userConfig.savedUserConfig;
   const flaggedVoteIds = useFlaggedVoteIds();
-  const { isLoading: isLabelsLoading } = useVoteLabels();
+  const { isLoading: isLabelsLoading, isError: isLabelsError } =
+    useVoteLabels();
 
   const query = useQuery({
     queryKey: ['active-votes', limit, chainId, useLocalCache, flaggedVoteIds],
@@ -27,6 +28,9 @@ export const useActiveVotes = ({ limit, shouldGetActive = true }: Props) => {
           votingContract.readContract('voteTime'),
           votingContract.readContract('objectionPhaseTime'),
         ]);
+        if (voteTime === null || objectionPhaseTime === null) {
+          throw new Error('Failed to read vote timings');
+        }
 
         const votes = await fetchAragonVotes({
           votingContract,
@@ -61,7 +65,7 @@ export const useActiveVotes = ({ limit, shouldGetActive = true }: Props) => {
         };
       } catch (e) {
         console.error('Error in useActiveVotes:', e);
-        return { votes: [] };
+        throw e;
       }
     },
   });
@@ -70,5 +74,6 @@ export const useActiveVotes = ({ limit, shouldGetActive = true }: Props) => {
     data: query.data,
     isFetching: query.isFetching || isLabelsLoading,
     isLoading: query.isLoading || isLabelsLoading,
+    isError: (query.isError || isLabelsError) && !query.data,
   };
 };

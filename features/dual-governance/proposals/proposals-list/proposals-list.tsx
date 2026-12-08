@@ -4,6 +4,7 @@ import {
   InlineLoaderStyled,
   ProposalsListWrapper,
   ShowMoreWrapper,
+  VotesErrorWrapper,
 } from '@dg/proposals/proposals-list/style';
 
 import { useDualGovernanceProposalsContext } from 'providers/dual-governance-proposals';
@@ -13,13 +14,14 @@ import { useEffect, useState, useMemo } from 'react';
 import { FlexWrapper } from 'shared/styled-components';
 import Link from 'next/link';
 import { PROPOSALS_PATH, votePage } from 'constants/urls';
+import { AttentionBanner } from 'shared/components/attention-banner';
 
 const INITIAL_DISPLAY_LIMIT = 4;
 
 export const ProposalsList = () => {
   const [initialLoading, setInitialLoading] = useState(true);
 
-  const { combinedData, isFetching, activeProposals, votes } =
+  const { combinedData, isFetching, activeProposals, votes, isVotesError } =
     useDualGovernanceProposalsContext();
 
   const [showAll, setShowAll] = useState(false);
@@ -111,6 +113,13 @@ export const ProposalsList = () => {
 
       {!initialLoading && (
         <>
+          {isVotesError && (
+            <VotesErrorWrapper data-testid="aragonVotesError">
+              <AttentionBanner>
+                Active votes couldn’t be loaded. Reload the page to try again.
+              </AttentionBanner>
+            </VotesErrorWrapper>
+          )}
           <ProposalsListWrapper>{itemsToDisplay}</ProposalsListWrapper>
           {!showAll && combinedData.length > INITIAL_DISPLAY_LIMIT && (
             <ShowMoreWrapper>

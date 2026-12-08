@@ -1,4 +1,5 @@
 import styled, { css } from 'styled-components';
+import { WarningIcon } from 'shared/components/icons';
 
 export type BadgeType = 'primary' | 'secondary';
 
@@ -129,4 +130,18 @@ export const Wrap = styled.span<{
     `}
 
   ${({ $variant, $type }) => getBadgeColorStyles($variant, $type)}
+`;
+
+export const WarningBadgeIcon = styled(WarningIcon).attrs({
+  viewBox: '0 0 28 24',
+})`
+  && {
+    width: 14px;
+    height: 12px;
+  }
+  margin-left: 6px;
+
+  path {
+    fill: currentColor;
+  }
 `;

@@ -4,7 +4,6 @@ import { VoteDetailsCountdown } from '@vote/components/vote-details-countdown';
 import {
   MetaWrap,
   BadgeGroup,
-  LabelIcon,
   TimeGroup,
   PhaseNumber,
   Separator,
@@ -19,7 +18,7 @@ import {
   TooltipIconWrap,
 } from './style';
 import { FormattedDate } from 'shared/components/formatted-date';
-import { Badge, BadgeVariant } from 'shared/components/badge';
+import { Badge, BadgeVariant, WarningBadgeIcon } from 'shared/components/badge';
 import { VoteLabel } from 'shared/votes/hooks/use-vote-labels';
 
 type Props = {
@@ -163,7 +162,7 @@ export const VoteMetaBar = ({
         {label === VoteLabel.None && (
           <Badge
             variant="lightYellow"
-            leftIcon={<LabelIcon />}
+            leftIcon={<WarningBadgeIcon />}
             data-testid="voteUnverified"
           >
             Unverified
@@ -172,7 +171,22 @@ export const VoteMetaBar = ({
         {label === VoteLabel.Flagged && (
           <Badge
             variant="red"
-            leftIcon={<LabelIcon />}
+            leftIcon={<WarningBadgeIcon />}
+            rightIcon={
+              <PhaseTooltip
+                placement="bottomLeft"
+                title={
+                  <TooltipText>
+                    Hidden from vote lists as spam. Available only via search or
+                    a direct link.
+                  </TooltipText>
+                }
+              >
+                <TooltipIconWrap data-testid="voteFlaggedTooltip">
+                  <InfoIcon />
+                </TooltipIconWrap>
+              </PhaseTooltip>
+            }
             data-testid="voteFlagged"
           >
             Flagged

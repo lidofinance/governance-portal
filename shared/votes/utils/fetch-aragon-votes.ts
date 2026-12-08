@@ -63,9 +63,11 @@ export const fetchAragonVotes = async ({
     if (limit === undefined) {
       throw new Error('fetchAragonVotes requires either voteIds or limit');
     }
-    const votesLength = Number(
-      await votingContract.readContract('votesLength'),
-    );
+    const rawVotesLength = await votingContract.readContract('votesLength');
+    if (rawVotesLength === null) {
+      throw new Error('Failed to read votesLength');
+    }
+    const votesLength = Number(rawVotesLength);
     const excludedIds = new Set(excludedVoteIds);
     voteIds = Array.from(
       { length: votesLength },

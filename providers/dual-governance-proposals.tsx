@@ -26,6 +26,7 @@ type ProposalsContextType = {
   isFetching: boolean;
   isLoading: boolean;
   isError: boolean;
+  isVotesError: boolean;
   votes: VoteData[];
   combinedData: (ProposalCombinedData | VoteData)[];
   getProposalById: (id: number) => ProposalCombinedData | null;
@@ -114,6 +115,7 @@ export const DualGovernanceProposalsProvider: React.FC<
     data: votesData,
     isFetching: isVotesFetching,
     isLoading: isVotesLoading,
+    isError: isVotesError,
   } = useActiveVotes({
     limit: VOTES_LIMIT,
   });
@@ -190,6 +192,7 @@ export const DualGovernanceProposalsProvider: React.FC<
       ),
       getProposalById,
       isError: isProposalDataError,
+      isVotesError,
       refetchProposals: refetchProposals as unknown as (
         options?: RefetchOptions | undefined,
       ) => Promise<
@@ -208,6 +211,7 @@ export const DualGovernanceProposalsProvider: React.FC<
       isVotesLoading,
       getProposalById,
       isProposalDataError,
+      isVotesError,
       refetchProposals,
     ],
   );

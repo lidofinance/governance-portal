@@ -5,6 +5,7 @@ import {
   SummarySection,
   ProposalDescription,
   VoteStatusWrapper,
+  UnverifiedBadge,
   MarkdownWrap,
   DescriptionText,
   DescriptionContent,
@@ -21,6 +22,7 @@ import { VoteMarkdown } from 'shared/components/vote-markdown';
 import { WarningIconTransparent } from 'shared/components/icons';
 import { getContractName } from 'utils/get-contract-name';
 import { useVoteLabel, VoteLabel } from 'shared/votes/hooks/use-vote-labels';
+import { WarningBadgeIcon } from 'shared/components/badge';
 
 type Props = {
   script: string;
@@ -46,7 +48,8 @@ export const VoteItem = ({
 }: Props) => {
   const { chainId } = useLidoSDK();
 
-  const isVerified = useVoteLabel(proposalId) === VoteLabel.Verified;
+  const label = useVoteLabel(proposalId);
+  const isVerified = label === VoteLabel.Verified;
 
   const cid = description?.match(REGEX_LIDO_VOTE_CID)?.[1] || null;
 
@@ -79,6 +82,15 @@ export const VoteItem = ({
       <SummarySection>
         <ProposalName isAragon id={proposalId} chainId={chainId} />
         <VoteStatusWrapper>
+          {label === VoteLabel.None && (
+            <UnverifiedBadge
+              variant="lightYellow"
+              leftIcon={<WarningBadgeIcon />}
+              data-testid="voteUnverified"
+            >
+              Unverified
+            </UnverifiedBadge>
+          )}
           <VoteStatusBadge
             state={state}
             voteTime={voteTime}
