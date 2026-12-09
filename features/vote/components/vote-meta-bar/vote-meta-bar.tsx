@@ -13,6 +13,7 @@ import {
   MetaLabel,
   MetaCell,
   PhaseTooltip,
+  FlaggedTooltip,
   TooltipText,
   TooltipList,
   TooltipIconWrap,
@@ -173,19 +174,19 @@ export const VoteMetaBar = ({
             variant="red"
             leftIcon={<WarningBadgeIcon />}
             rightIcon={
-              <PhaseTooltip
+              <FlaggedTooltip
                 placement="bottomLeft"
                 title={
                   <TooltipText>
-                    Hidden from vote lists as spam. Available only via search or
-                    a direct link.
+                    Hidden from vote lists as spam. Available only via search by
+                    vote ID or a direct link.
                   </TooltipText>
                 }
               >
                 <TooltipIconWrap data-testid="voteFlaggedTooltip">
                   <InfoIcon />
                 </TooltipIconWrap>
-              </PhaseTooltip>
+              </FlaggedTooltip>
             }
             data-testid="voteFlagged"
           >
