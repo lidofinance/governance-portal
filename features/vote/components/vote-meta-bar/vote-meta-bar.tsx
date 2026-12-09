@@ -13,12 +13,14 @@ import {
   MetaLabel,
   MetaCell,
   PhaseTooltip,
+  FlaggedTooltip,
   TooltipText,
   TooltipList,
   TooltipIconWrap,
 } from './style';
 import { FormattedDate } from 'shared/components/formatted-date';
-import { Badge, BadgeVariant } from 'shared/components/badge';
+import { Badge, BadgeVariant, WarningBadgeIcon } from 'shared/components/badge';
+import { VoteLabel } from 'shared/votes/hooks/use-vote-labels';
 
 type Props = {
   voteId: number;
@@ -31,6 +33,7 @@ type Props = {
   isEnded: boolean;
   dualGovernancePhase?: boolean;
   isDgProposalLoading?: boolean;
+  label?: VoteLabel;
   withLabels?: boolean;
 };
 
@@ -117,6 +120,7 @@ export const VoteMetaBar = ({
   isEnded,
   dualGovernancePhase,
   isDgProposalLoading,
+  label,
   withLabels = false,
 }: Props) => {
   const mainPhaseEnd = startDate + (voteTime - objectionPhaseTime);
@@ -156,6 +160,39 @@ export const VoteMetaBar = ({
   return (
     <MetaWrap $labeled={withLabels} data-testid="voteHeader">
       <BadgeGroup>
+        {label === VoteLabel.None && (
+          <Badge
+            variant="lightYellow"
+            leftIcon={<WarningBadgeIcon />}
+            data-testid="voteUnverified"
+          >
+            Unverified
+          </Badge>
+        )}
+        {label === VoteLabel.Flagged && (
+          <Badge
+            variant="red"
+            leftIcon={<WarningBadgeIcon />}
+            rightIcon={
+              <FlaggedTooltip
+                placement="bottomLeft"
+                title={
+                  <TooltipText>
+                    Hidden from vote lists as spam. Available only via search by
+                    vote ID or a direct link.
+                  </TooltipText>
+                }
+              >
+                <TooltipIconWrap data-testid="voteFlaggedTooltip">
+                  <InfoIcon />
+                </TooltipIconWrap>
+              </FlaggedTooltip>
+            }
+            data-testid="voteFlagged"
+          >
+            Flagged
+          </Badge>
+        )}
         <Badge
           variant={statusLabel.variant}
           leftIcon={statusLabel.icon}

@@ -3,7 +3,7 @@ import { Hex } from 'viem';
 import { decodeEvmScript } from 'shared/blockchain/utils/decode-evm-script';
 import { useMemo } from 'react';
 import { useDecodedCalls } from 'shared/hooks';
-import { useIsVoteApproved } from 'shared/votes/hooks/use-is-vote-approved';
+import { useVoteLabel, VoteLabel } from 'shared/votes/hooks/use-vote-labels';
 import { AragonVoting } from 'shared/blockchain/contracts';
 import { useContractAddress } from 'shared/blockchain/hooks/use-contract-address';
 
@@ -13,11 +13,11 @@ type Props = {
   metadata: string;
 };
 export const VoteScript = ({ voteId, script, metadata }: Props) => {
-  const isApproved = useIsVoteApproved(voteId);
+  const isVerified = useVoteLabel(voteId) === VoteLabel.Verified;
   const votingAddress = useContractAddress(AragonVoting);
   const calls = useMemo(() => decodeEvmScript(script), [script]);
   const decodedCalls = useDecodedCalls(
-    isApproved ? calls : [],
+    isVerified ? calls : [],
     `vote-${votingAddress}-${voteId}`,
   );
 
