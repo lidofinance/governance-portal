@@ -481,5 +481,74 @@
       "scheduledAt": 1794844020,
       "status": 3
     }
+  },
+  "48": {
+    "proposalSubmittedEvent": {
+      "eventName": "ProposalSubmitted",
+      "args": {
+        "proposerAccount": "0x49B3512c44891bef83F8967d075121Bd1b07a01B",
+        "proposalId": "48",
+        "metadata": "Hoodi: switch hUSDC/deJAAA and hUSDC/deJTRSY to their shared 1-of-2 GuardianSignals registry."
+      },
+      "address": "0x9caaccc62c66d817cc59c44780d1b722359795bf",
+      "topics": [
+        "0x232ce03ddb9384ef5aeb6333cad16b1c7e68e1977e0e6e5a3666e934569a15fc",
+        "0x00000000000000000000000049b3512c44891bef83f8967d075121bd1b07a01b",
+        "0x0000000000000000000000000000000000000000000000000000000000000030"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000005d486f6f64693a207377697463682068555344432f64654a41414120616e642068555344432f64654a5452535920746f2074686569722073686172656420312d6f662d3220477561726469616e5369676e616c732072656769737472792e000000",
+      "blockHash": "0x54e3211e52fdcf27fe014a5ca1fb5f437009ff7465e20bbe0cbbe76b3c75a45b",
+      "blockNumber": "4179683",
+      "blockTimestamp": "1796834688",
+      "transactionHash": "0xf8a5d248b4530d8235cfdfde3dcf51be63b0defb8d6a4d1de19772a6cad04bb0",
+      "transactionIndex": 12,
+      "logIndex": 2,
+      "removed": false
+    },
+    "proposalScheduledEvent": {
+      "eventName": "ProposalScheduled",
+      "args": {
+        "id": "48"
+      },
+      "address": "0x0a5e22782c0bd4addf10d771f0bf0406b038282d",
+      "topics": [
+        "0x8b9c2cfee0d20895490bae51f33d88197032bb221b15e360155508136257569a",
+        "0x0000000000000000000000000000000000000000000000000000000000000030"
+      ],
+      "data": "0x",
+      "blockNumber": "4179694",
+      "transactionHash": "0xd2648170c39b95063cf2f91a61a586488105e0f00eb24c5b427fcc15d2700d34",
+      "transactionIndex": 19,
+      "blockHash": "0x015f5eea9058f02e3e8fe0fbdcd32c4494eada68a7ea5a0e75c68c8d4ccaf395",
+      "blockTimestamp": "1796834832",
+      "logIndex": 1,
+      "removed": false
+    },
+    "proposalExecutedEvent": {
+      "eventName": "ProposalExecuted",
+      "args": {
+        "id": "48"
+      },
+      "address": "0x0a5e22782c0bd4addf10d771f0bf0406b038282d",
+      "topics": [
+        "0x712ae1383f79ac853f8d882153778e0260ef8f03b504e2866e0593e04d2b291f",
+        "0x0000000000000000000000000000000000000000000000000000000000000030"
+      ],
+      "data": "0x",
+      "blockHash": "0xfc691eb27a63367d45c78ffef3afd32801378c383645d985d52291ad8e640d1e",
+      "blockNumber": "4179709",
+      "blockTimestamp": 1796835012,
+      "transactionHash": "0x883ea8dddbc7b7fea56268aa0672896c9de2ec3f36b0dab2d17cc95bbbedff03",
+      "transactionIndex": 17,
+      "logIndex": 14,
+      "removed": false
+    },
+    "details": {
+      "id": "48",
+      "executor": "0x0eCc17597D292271836691358B22340b78F3035B",
+      "submittedAt": 1796834688,
+      "scheduledAt": 1796834832,
+      "status": 3
+    }
   }
 }

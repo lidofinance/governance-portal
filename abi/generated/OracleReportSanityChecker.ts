@@ -7,6 +7,7 @@ export const oracleReportSanityCheckerAbi = [
     type: 'constructor',
     inputs: [
       { name: '_lidoLocator', internalType: 'address', type: 'address' },
+      { name: '_accounting', internalType: 'address', type: 'address' },
       { name: '_admin', internalType: 'address', type: 'address' },
       {
         name: '_limitsList',
@@ -14,12 +15,12 @@ export const oracleReportSanityCheckerAbi = [
         type: 'tuple',
         components: [
           {
-            name: 'churnValidatorsPerDayLimit',
+            name: 'exitedEthAmountPerDayLimit',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'oneOffCLBalanceDecreaseBPLimit',
+            name: 'appearedEthAmountPerDayLimit',
             internalType: 'uint256',
             type: 'uint256',
           },
@@ -34,17 +35,27 @@ export const oracleReportSanityCheckerAbi = [
             type: 'uint256',
           },
           {
-            name: 'maxValidatorExitRequestsPerReport',
+            name: 'maxBalanceExitRequestedPerReportInEth',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'maxAccountingExtraDataListItemsCount',
+            name: 'maxEffectiveBalanceWeightWCType01',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'maxNodeOperatorsPerExtraDataItemCount',
+            name: 'maxEffectiveBalanceWeightWCType02',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'maxItemsPerExtraDataTransaction',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'maxNodeOperatorsPerExtraDataItem',
             internalType: 'uint256',
             type: 'uint256',
           },
@@ -58,88 +69,68 @@ export const oracleReportSanityCheckerAbi = [
             internalType: 'uint256',
             type: 'uint256',
           },
-        ],
-      },
-      {
-        name: '_managersRoster',
-        internalType: 'struct OracleReportSanityChecker.ManagersRoster',
-        type: 'tuple',
-        components: [
           {
-            name: 'allLimitsManagers',
-            internalType: 'address[]',
-            type: 'address[]',
+            name: 'maxCLBalanceDecreaseBP',
+            internalType: 'uint256',
+            type: 'uint256',
           },
           {
-            name: 'churnValidatorsPerDayLimitManagers',
-            internalType: 'address[]',
-            type: 'address[]',
+            name: 'clBalanceOraclesErrorUpperBPLimit',
+            internalType: 'uint256',
+            type: 'uint256',
           },
           {
-            name: 'oneOffCLBalanceDecreaseLimitManagers',
-            internalType: 'address[]',
-            type: 'address[]',
+            name: 'consolidationEthAmountPerDayLimit',
+            internalType: 'uint256',
+            type: 'uint256',
           },
           {
-            name: 'annualBalanceIncreaseLimitManagers',
-            internalType: 'address[]',
-            type: 'address[]',
+            name: 'exitedValidatorEthAmountLimit',
+            internalType: 'uint256',
+            type: 'uint256',
           },
           {
-            name: 'shareRateDeviationLimitManagers',
-            internalType: 'address[]',
-            type: 'address[]',
-          },
-          {
-            name: 'maxValidatorExitRequestsPerReportManagers',
-            internalType: 'address[]',
-            type: 'address[]',
-          },
-          {
-            name: 'maxAccountingExtraDataListItemsCountManagers',
-            internalType: 'address[]',
-            type: 'address[]',
-          },
-          {
-            name: 'maxNodeOperatorsPerExtraDataItemCountManagers',
-            internalType: 'address[]',
-            type: 'address[]',
-          },
-          {
-            name: 'requestTimestampMarginManagers',
-            internalType: 'address[]',
-            type: 'address[]',
-          },
-          {
-            name: 'maxPositiveTokenRebaseManagers',
-            internalType: 'address[]',
-            type: 'address[]',
+            name: 'externalPendingBalanceCapEth',
+            internalType: 'uint256',
+            type: 'uint256',
           },
         ],
       },
     ],
     stateMutability: 'nonpayable',
   },
-  { type: 'error', inputs: [], name: 'ActualShareRateIsZero' },
   { type: 'error', inputs: [], name: 'AdminCannotBeZero' },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'value', internalType: 'uint256', type: 'uint256' },
+      { name: 'maxValue', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'BasisPointsOverflow',
+  },
+  { type: 'error', inputs: [], name: 'CalledNotFromAccounting' },
   {
     type: 'error',
     inputs: [
       { name: 'limitPerDay', internalType: 'uint256', type: 'uint256' },
       { name: 'exitedPerDay', internalType: 'uint256', type: 'uint256' },
     ],
-    name: 'ExitedValidatorsLimitExceeded',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'churnLimit', internalType: 'uint256', type: 'uint256' }],
-    name: 'IncorrectAppearedValidators',
+    name: 'ExitedEthAmountPerDayLimitExceeded',
   },
   {
     type: 'error',
     inputs: [
+      { name: 'expected', internalType: 'uint256', type: 'uint256' },
+      { name: 'actual', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'InconsistentValidatorsBalanceByModule',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'negativeCLRebaseSum', internalType: 'uint256', type: 'uint256' },
       {
-        name: 'oneOffCLBalanceDecreaseBP',
+        name: 'maxNegativeCLRebaseSum',
         internalType: 'uint256',
         type: 'uint256',
       },
@@ -157,17 +148,28 @@ export const oracleReportSanityCheckerAbi = [
     type: 'error',
     inputs: [
       {
+        name: 'withdrawalVaultBalance',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: 'lastWithdrawalVaultBalanceAfterTransfer',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'IncorrectCLWithdrawalsVaultBalance',
+  },
+  {
+    type: 'error',
+    inputs: [
+      {
         name: 'actualELRewardsVaultBalance',
         internalType: 'uint256',
         type: 'uint256',
       },
     ],
     name: 'IncorrectELRewardsVaultBalance',
-  },
-  {
-    type: 'error',
-    inputs: [{ name: 'churnLimit', internalType: 'uint256', type: 'uint256' }],
-    name: 'IncorrectExitedValidators',
   },
   {
     type: 'error',
@@ -181,15 +183,8 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'error',
     inputs: [
-      { name: 'maxRequestsCount', internalType: 'uint256', type: 'uint256' },
-    ],
-    name: 'IncorrectNumberOfExitRequestsPerReport',
-  },
-  {
-    type: 'error',
-    inputs: [
       {
-        name: 'requestCreationBlock',
+        name: 'requestCreationTimestamp',
         internalType: 'uint256',
         type: 'uint256',
       },
@@ -214,6 +209,45 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'error',
     inputs: [
+      { name: 'maxBalanceSum', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'IncorrectSumOfExitBalancePerReport',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'maxAllowed', internalType: 'uint256', type: 'uint256' },
+      { name: 'actual', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'IncorrectTotalActivatedBalance',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'maxAllowed', internalType: 'uint256', type: 'uint256' },
+      { name: 'actual', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'IncorrectTotalCLBalanceIncrease',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'maxAllowed', internalType: 'uint256', type: 'uint256' },
+      { name: 'actual', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'IncorrectTotalModuleValidatorsBalanceIncrease',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'maxAllowed', internalType: 'uint256', type: 'uint256' },
+      { name: 'actual', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'IncorrectTotalPendingBalance',
+  },
+  {
+    type: 'error',
+    inputs: [
       {
         name: 'actualWithdrawalVaultBalance',
         internalType: 'uint256',
@@ -225,10 +259,42 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'error',
     inputs: [
-      { name: 'maxItemsCount', internalType: 'uint256', type: 'uint256' },
-      { name: 'receivedItemsCount', internalType: 'uint256', type: 'uint256' },
+      {
+        name: 'withdrawalVaultBalance',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: 'withdrawalsVaultTransfer',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
     ],
-    name: 'MaxAccountingExtraDataItemsCountExceeded',
+    name: 'IncorrectWithdrawalsVaultTransfer',
+  },
+  { type: 'error', inputs: [], name: 'InvalidClBalancesData' },
+  { type: 'error', inputs: [], name: 'MigrationAlreadyDone' },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'reportedValue', internalType: 'uint256', type: 'uint256' },
+      { name: 'provedValue', internalType: 'uint256', type: 'uint256' },
+      { name: 'limitBP', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'NegativeRebaseFailedCLBalanceMismatch',
+  },
+  {
+    type: 'error',
+    inputs: [],
+    name: 'NegativeRebaseFailedSecondOpinionReportIsNotReady',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'reportedValue', internalType: 'uint256', type: 'uint256' },
+      { name: 'provedValue', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'NegativeRebaseFailedWithdrawalVaultBalanceMismatch',
   },
   { type: 'error', inputs: [], name: 'NegativeTotalPooledEther' },
   { type: 'error', inputs: [], name: 'TooHighTokenRebaseLimit' },
@@ -236,10 +302,26 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'error',
     inputs: [
+      { name: 'maxItemsCount', internalType: 'uint256', type: 'uint256' },
+      { name: 'receivedItemsCount', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'TooManyItemsPerExtraDataTransaction',
+  },
+  {
+    type: 'error',
+    inputs: [
       { name: 'itemIndex', internalType: 'uint256', type: 'uint256' },
       { name: 'nodeOpsCount', internalType: 'uint256', type: 'uint256' },
     ],
     name: 'TooManyNodeOpsPerExtraDataItem',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'actual', internalType: 'uint256', type: 'uint256' },
+      { name: 'expected', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'UnexpectedLidoVersion',
   },
   {
     type: 'event',
@@ -259,39 +341,175 @@ export const oracleReportSanityCheckerAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'churnValidatorsPerDayLimit',
+        name: 'appearedEthAmountPerDayLimit',
         internalType: 'uint256',
         type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'ChurnValidatorsPerDayLimitSet',
+    name: 'AppearedEthAmountPerDayLimitSet',
   },
   {
     type: 'event',
     anonymous: false,
     inputs: [
       {
-        name: 'maxAccountingExtraDataListItemsCount',
+        name: 'clBalance',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'clWithdrawals',
         internalType: 'uint256',
         type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'MaxAccountingExtraDataListItemsCountSet',
+    name: 'BaselineSnapshotMigrated',
   },
   {
     type: 'event',
     anonymous: false,
     inputs: [
       {
-        name: 'maxNodeOperatorsPerExtraDataItemCount',
+        name: 'clBalanceOraclesErrorUpperBPLimit',
         internalType: 'uint256',
         type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'MaxNodeOperatorsPerExtraDataItemCountSet',
+    name: 'CLBalanceOraclesErrorUpperBPLimitSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'consolidationEthAmountPerDayLimit',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'ConsolidationEthAmountPerDayLimitSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'exitedEthAmountPerDayLimit',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'ExitedEthAmountPerDayLimitSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'exitedValidatorEthAmountLimit',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'ExitedValidatorEthAmountLimitSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'externalPendingBalanceCapEth',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'ExternalPendingBalanceCapEthSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'maxBalanceExitRequestedPerReportInEth',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'MaxBalanceExitRequestedPerReportInEthSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'maxCLBalanceDecreaseBP',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'MaxCLBalanceDecreaseBPSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'maxEffectiveBalanceWeightWCType01',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'MaxEffectiveBalanceWeightWCType01Set',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'maxEffectiveBalanceWeightWCType02',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'MaxEffectiveBalanceWeightWCType02Set',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'maxItemsPerExtraDataTransaction',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'MaxItemsPerExtraDataTransactionSet',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'maxNodeOperatorsPerExtraDataItem',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+    ],
+    name: 'MaxNodeOperatorsPerExtraDataItemSet',
   },
   {
     type: 'event',
@@ -311,26 +529,56 @@ export const oracleReportSanityCheckerAbi = [
     anonymous: false,
     inputs: [
       {
-        name: 'maxValidatorExitRequestsPerReport',
+        name: 'refSlot',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'clTotalBalance',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'clBalanceDecrease',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'maxAllowedDecrease',
         internalType: 'uint256',
         type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'MaxValidatorExitRequestsPerReportSet',
+    name: 'NegativeCLRebaseAccepted',
   },
   {
     type: 'event',
     anonymous: false,
     inputs: [
       {
-        name: 'oneOffCLBalanceDecreaseBPLimit',
+        name: 'refSlot',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'clBalanceWei',
+        internalType: 'uint256',
+        type: 'uint256',
+        indexed: false,
+      },
+      {
+        name: 'withdrawalVaultBalance',
         internalType: 'uint256',
         type: 'uint256',
         indexed: false,
       },
     ],
-    name: 'OneOffCLBalanceDecreaseBPLimitSet',
+    name: 'NegativeCLRebaseConfirmed',
   },
   {
     type: 'event',
@@ -410,6 +658,19 @@ export const oracleReportSanityCheckerAbi = [
     anonymous: false,
     inputs: [
       {
+        name: 'secondOpinionOracle',
+        internalType: 'contract ISecondOpinionOracle',
+        type: 'address',
+        indexed: true,
+      },
+    ],
+    name: 'SecondOpinionOracleChanged',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
         name: 'simulatedShareRateDeviationBPLimit',
         internalType: 'uint256',
         type: 'uint256',
@@ -435,7 +696,14 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'CHURN_VALIDATORS_PER_DAY_LIMIT_MANAGER_ROLE',
+    name: 'APPEARED_ETH_AMOUNT_PER_DAY_LIMIT_MANAGER_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'CONSOLIDATION_ETH_AMOUNT_PER_DAY_LIMIT_MANAGER_ROLE',
     outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
     stateMutability: 'view',
   },
@@ -449,14 +717,56 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'MAX_ACCOUNTING_EXTRA_DATA_LIST_ITEMS_COUNT_ROLE',
+    name: 'EXITED_ETH_AMOUNT_PER_DAY_LIMIT_MANAGER_ROLE',
     outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
     stateMutability: 'view',
   },
   {
     type: 'function',
     inputs: [],
-    name: 'MAX_NODE_OPERATORS_PER_EXTRA_DATA_ITEM_COUNT_ROLE',
+    name: 'EXITED_VALIDATOR_ETH_AMOUNT_LIMIT_MANAGER_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'EXTERNAL_PENDING_BALANCE_CAP_MANAGER_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'MAX_BALANCE_EXIT_REQUESTED_PER_REPORT_IN_ETH_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'MAX_CL_BALANCE_DECREASE_MANAGER_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'MAX_EFFECTIVE_BALANCE_WEIGHTS_MANAGER_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'MAX_ITEMS_PER_EXTRA_DATA_TRANSACTION_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'MAX_NODE_OPERATORS_PER_EXTRA_DATA_ITEM_ROLE',
     outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
     stateMutability: 'view',
   },
@@ -470,21 +780,14 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'function',
     inputs: [],
-    name: 'MAX_VALIDATOR_EXIT_REQUESTS_PER_REPORT_ROLE',
-    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
-    name: 'ONE_OFF_CL_BALANCE_DECREASE_LIMIT_MANAGER_ROLE',
-    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [],
     name: 'REQUEST_TIMESTAMP_MARGIN_MANAGER_ROLE',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'SECOND_OPINION_MANAGER_ROLE',
     outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
     stateMutability: 'view',
   },
@@ -498,22 +801,27 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'function',
     inputs: [
+      { name: '_timeElapsed', internalType: 'uint256', type: 'uint256' },
       {
-        name: '_extraDataListItemsCount',
+        name: '_preCLValidatorsBalance',
         internalType: 'uint256',
         type: 'uint256',
       },
-    ],
-    name: 'checkAccountingExtraDataListItemsCount',
-    outputs: [],
-    stateMutability: 'view',
-  },
-  {
-    type: 'function',
-    inputs: [
-      { name: '_timeElapsed', internalType: 'uint256', type: 'uint256' },
-      { name: '_preCLBalance', internalType: 'uint256', type: 'uint256' },
-      { name: '_postCLBalance', internalType: 'uint256', type: 'uint256' },
+      {
+        name: '_preCLPendingBalance',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: '_postCLValidatorsBalance',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: '_postCLPendingBalance',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
       {
         name: '_withdrawalVaultBalance',
         internalType: 'uint256',
@@ -529,17 +837,25 @@ export const oracleReportSanityCheckerAbi = [
         internalType: 'uint256',
         type: 'uint256',
       },
-      { name: '_preCLValidators', internalType: 'uint256', type: 'uint256' },
-      { name: '_postCLValidators', internalType: 'uint256', type: 'uint256' },
+      { name: '_deposits', internalType: 'uint256', type: 'uint256' },
+      {
+        name: '_withdrawalsVaultTransfer',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
     ],
     name: 'checkAccountingOracleReport',
     outputs: [],
-    stateMutability: 'view',
+    stateMutability: 'nonpayable',
   },
   {
     type: 'function',
     inputs: [
-      { name: '_exitRequestsCount', internalType: 'uint256', type: 'uint256' },
+      {
+        name: '_maxBalanceExitRequestedPerReportInEth',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
     ],
     name: 'checkExitBusOracleReport',
     outputs: [],
@@ -549,12 +865,66 @@ export const oracleReportSanityCheckerAbi = [
     type: 'function',
     inputs: [
       {
-        name: '_exitedValidatorsCount',
+        name: '_newlyExitedValidatorsCount',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      { name: '_timeElapsed', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'checkExitedValidatorsCount',
+    outputs: [],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_extraDataListItemsCount',
         internalType: 'uint256',
         type: 'uint256',
       },
     ],
-    name: 'checkExitedValidatorsRatePerDay',
+    name: 'checkExtraDataItemsCountPerTransaction',
+    outputs: [],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_stakingModuleIdsWithUpdatedBalance',
+        internalType: 'uint256[]',
+        type: 'uint256[]',
+      },
+      {
+        name: '_validatorBalancesWeiByStakingModule',
+        internalType: 'uint256[]',
+        type: 'uint256[]',
+      },
+      {
+        name: '_preCLValidatorsBalanceWei',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: '_preCLPendingBalanceWei',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: '_postCLValidatorsBalanceWei',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      {
+        name: '_postCLPendingBalanceWei',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+      { name: '_depositsWei', internalType: 'uint256', type: 'uint256' },
+      { name: '_timeElapsed', internalType: 'uint256', type: 'uint256' },
+    ],
+    name: 'checkModuleAndCLBalancesChangeRates',
     outputs: [],
     stateMutability: 'view',
   },
@@ -571,19 +941,11 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'function',
     inputs: [
+      { name: '_postInternalEther', internalType: 'uint256', type: 'uint256' },
+      { name: '_postInternalShares', internalType: 'uint256', type: 'uint256' },
+      { name: '_etherToFinalizeWQ', internalType: 'uint256', type: 'uint256' },
       {
-        name: '_postTotalPooledEther',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      { name: '_postTotalShares', internalType: 'uint256', type: 'uint256' },
-      {
-        name: '_etherLockedOnWithdrawalQueue',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      {
-        name: '_sharesBurntDueToWithdrawals',
+        name: '_sharesToBurnForWithdrawals',
         internalType: 'uint256',
         type: 'uint256',
       },
@@ -617,6 +979,27 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'function',
     inputs: [],
+    name: 'getMaxCLBalanceDecreaseBP',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'getMaxEffectiveBalanceWeightWCType01',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'getMaxEffectiveBalanceWeightWCType02',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
     name: 'getMaxPositiveTokenRebase',
     outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
@@ -632,12 +1015,12 @@ export const oracleReportSanityCheckerAbi = [
         type: 'tuple',
         components: [
           {
-            name: 'churnValidatorsPerDayLimit',
+            name: 'exitedEthAmountPerDayLimit',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'oneOffCLBalanceDecreaseBPLimit',
+            name: 'appearedEthAmountPerDayLimit',
             internalType: 'uint256',
             type: 'uint256',
           },
@@ -652,17 +1035,27 @@ export const oracleReportSanityCheckerAbi = [
             type: 'uint256',
           },
           {
-            name: 'maxValidatorExitRequestsPerReport',
+            name: 'maxBalanceExitRequestedPerReportInEth',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'maxAccountingExtraDataListItemsCount',
+            name: 'maxEffectiveBalanceWeightWCType01',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'maxNodeOperatorsPerExtraDataItemCount',
+            name: 'maxEffectiveBalanceWeightWCType02',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'maxItemsPerExtraDataTransaction',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'maxNodeOperatorsPerExtraDataItem',
             internalType: 'uint256',
             type: 'uint256',
           },
@@ -676,9 +1069,41 @@ export const oracleReportSanityCheckerAbi = [
             internalType: 'uint256',
             type: 'uint256',
           },
+          {
+            name: 'maxCLBalanceDecreaseBP',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'clBalanceOraclesErrorUpperBPLimit',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'consolidationEthAmountPerDayLimit',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'exitedValidatorEthAmountLimit',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'externalPendingBalanceCapEth',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
         ],
       },
     ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'getReportDataCount',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
     stateMutability: 'view',
   },
   {
@@ -727,6 +1152,34 @@ export const oracleReportSanityCheckerAbi = [
   },
   {
     type: 'function',
+    inputs: [],
+    name: 'isPostMigrationFirstReportDone',
+    outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'lastReportTimestamp',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'lastVaultBalanceAfterTransfer',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'migrateBaselineSnapshot',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
     inputs: [
       { name: 'role', internalType: 'bytes32', type: 'bytes32' },
       { name: 'account', internalType: 'address', type: 'address' },
@@ -737,6 +1190,18 @@ export const oracleReportSanityCheckerAbi = [
   },
   {
     type: 'function',
+    inputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    name: 'reportData',
+    outputs: [
+      { name: 'timestamp', internalType: 'uint64', type: 'uint64' },
+      { name: 'clBalance', internalType: 'uint128', type: 'uint128' },
+      { name: 'deposits', internalType: 'uint128', type: 'uint128' },
+      { name: 'clWithdrawals', internalType: 'uint128', type: 'uint128' },
+    ],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
     inputs: [
       { name: 'role', internalType: 'bytes32', type: 'bytes32' },
       { name: 'account', internalType: 'address', type: 'address' },
@@ -744,6 +1209,19 @@ export const oracleReportSanityCheckerAbi = [
     name: 'revokeRole',
     outputs: [],
     stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'secondOpinionOracle',
+    outputs: [
+      {
+        name: '',
+        internalType: 'contract ISecondOpinionOracle',
+        type: 'address',
+      },
+    ],
+    stateMutability: 'view',
   },
   {
     type: 'function',
@@ -762,12 +1240,12 @@ export const oracleReportSanityCheckerAbi = [
     type: 'function',
     inputs: [
       {
-        name: '_churnValidatorsPerDayLimit',
+        name: '_appearedEthAmountPerDayLimit',
         internalType: 'uint256',
         type: 'uint256',
       },
     ],
-    name: 'setChurnValidatorsPerDayLimit',
+    name: 'setAppearedEthAmountPerDayLimit',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -775,12 +1253,12 @@ export const oracleReportSanityCheckerAbi = [
     type: 'function',
     inputs: [
       {
-        name: '_maxAccountingExtraDataListItemsCount',
+        name: '_consolidationEthAmountPerDayLimit',
         internalType: 'uint256',
         type: 'uint256',
       },
     ],
-    name: 'setMaxAccountingExtraDataListItemsCount',
+    name: 'setConsolidationEthAmountPerDayLimit',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -788,12 +1266,12 @@ export const oracleReportSanityCheckerAbi = [
     type: 'function',
     inputs: [
       {
-        name: '_maxValidatorExitRequestsPerReport',
+        name: '_exitedEthAmountPerDayLimit',
         internalType: 'uint256',
         type: 'uint256',
       },
     ],
-    name: 'setMaxExitRequestsPerOracleReport',
+    name: 'setExitedEthAmountPerDayLimit',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -801,12 +1279,103 @@ export const oracleReportSanityCheckerAbi = [
     type: 'function',
     inputs: [
       {
-        name: '_maxNodeOperatorsPerExtraDataItemCount',
+        name: '_exitedValidatorEthAmountLimit',
         internalType: 'uint256',
         type: 'uint256',
       },
     ],
-    name: 'setMaxNodeOperatorsPerExtraDataItemCount',
+    name: 'setExitedValidatorEthAmountLimit',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_externalPendingBalanceCapEth',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setExternalPendingBalanceCapEth',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_maxBalanceExitRequestedPerReportInEth',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setMaxBalanceExitRequestedPerReportInEth',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_maxCLBalanceDecreaseBP',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setMaxCLBalanceDecreaseBP',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_maxEffectiveBalanceWeightWCType01',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setMaxEffectiveBalanceWeightWCType01',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_maxEffectiveBalanceWeightWCType02',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setMaxEffectiveBalanceWeightWCType02',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_maxItemsPerExtraDataTransaction',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setMaxItemsPerExtraDataTransaction',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: '_maxNodeOperatorsPerExtraDataItem',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setMaxNodeOperatorsPerExtraDataItem',
     outputs: [],
     stateMutability: 'nonpayable',
   },
@@ -827,30 +1396,17 @@ export const oracleReportSanityCheckerAbi = [
     type: 'function',
     inputs: [
       {
-        name: '_oneOffCLBalanceDecreaseBPLimit',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-    ],
-    name: 'setOneOffCLBalanceDecreaseBPLimit',
-    outputs: [],
-    stateMutability: 'nonpayable',
-  },
-  {
-    type: 'function',
-    inputs: [
-      {
         name: '_limitsList',
         internalType: 'struct LimitsList',
         type: 'tuple',
         components: [
           {
-            name: 'churnValidatorsPerDayLimit',
+            name: 'exitedEthAmountPerDayLimit',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'oneOffCLBalanceDecreaseBPLimit',
+            name: 'appearedEthAmountPerDayLimit',
             internalType: 'uint256',
             type: 'uint256',
           },
@@ -865,17 +1421,27 @@ export const oracleReportSanityCheckerAbi = [
             type: 'uint256',
           },
           {
-            name: 'maxValidatorExitRequestsPerReport',
+            name: 'maxBalanceExitRequestedPerReportInEth',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'maxAccountingExtraDataListItemsCount',
+            name: 'maxEffectiveBalanceWeightWCType01',
             internalType: 'uint256',
             type: 'uint256',
           },
           {
-            name: 'maxNodeOperatorsPerExtraDataItemCount',
+            name: 'maxEffectiveBalanceWeightWCType02',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'maxItemsPerExtraDataTransaction',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'maxNodeOperatorsPerExtraDataItem',
             internalType: 'uint256',
             type: 'uint256',
           },
@@ -889,7 +1455,37 @@ export const oracleReportSanityCheckerAbi = [
             internalType: 'uint256',
             type: 'uint256',
           },
+          {
+            name: 'maxCLBalanceDecreaseBP',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'clBalanceOraclesErrorUpperBPLimit',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'consolidationEthAmountPerDayLimit',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'exitedValidatorEthAmountLimit',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
+          {
+            name: 'externalPendingBalanceCapEth',
+            internalType: 'uint256',
+            type: 'uint256',
+          },
         ],
+      },
+      {
+        name: '_secondOpinionOracle',
+        internalType: 'contract ISecondOpinionOracle',
+        type: 'address',
       },
     ],
     name: 'setOracleReportLimits',
@@ -913,6 +1509,24 @@ export const oracleReportSanityCheckerAbi = [
     type: 'function',
     inputs: [
       {
+        name: '_secondOpinionOracle',
+        internalType: 'contract ISecondOpinionOracle',
+        type: 'address',
+      },
+      {
+        name: '_clBalanceOraclesErrorUpperBPLimit',
+        internalType: 'uint256',
+        type: 'uint256',
+      },
+    ],
+    name: 'setSecondOpinionOracleAndCLBalanceUpperMargin',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
         name: '_simulatedShareRateDeviationBPLimit',
         internalType: 'uint256',
         type: 'uint256',
@@ -925,12 +1539,8 @@ export const oracleReportSanityCheckerAbi = [
   {
     type: 'function',
     inputs: [
-      {
-        name: '_preTotalPooledEther',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
-      { name: '_preTotalShares', internalType: 'uint256', type: 'uint256' },
+      { name: '_preInternalEther', internalType: 'uint256', type: 'uint256' },
+      { name: '_preInternalShares', internalType: 'uint256', type: 'uint256' },
       { name: '_preCLBalance', internalType: 'uint256', type: 'uint256' },
       { name: '_postCLBalance', internalType: 'uint256', type: 'uint256' },
       {
@@ -963,11 +1573,7 @@ export const oracleReportSanityCheckerAbi = [
     outputs: [
       { name: 'withdrawals', internalType: 'uint256', type: 'uint256' },
       { name: 'elRewards', internalType: 'uint256', type: 'uint256' },
-      {
-        name: 'simulatedSharesToBurn',
-        internalType: 'uint256',
-        type: 'uint256',
-      },
+      { name: 'sharesFromWQToBurn', internalType: 'uint256', type: 'uint256' },
       { name: 'sharesToBurn', internalType: 'uint256', type: 'uint256' },
     ],
     stateMutability: 'view',

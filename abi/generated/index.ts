@@ -38,6 +38,7 @@ export * from './ConsolidationGateway';
 export * from './ConsolidationMigrator';
 export * from './CoreAccounting';
 export * from './CreateOrUpdateOperatorGroup';
+export * from './CrossChainController';
 export * from './CuratedModule';
 export * from './CuratedVerifier';
 export * from './DGConfigProvider';
