@@ -652,6 +652,10 @@ export const TokenRateNotifier: ChainAddressMap = {
   [CHAINS.Hoodi]: '0xe2d1307a8e0eb6996eE9eB6FB5949124F17EDf65',
 };
 
+export const CrossChainController: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x93559892D3C7F66DE4570132d68b69BD3c369A7C',
+};
+
 export const BuybackExecutor: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x6c213ca5A10Cc26548C742229569B4AeD2A9C9B7',
 };
