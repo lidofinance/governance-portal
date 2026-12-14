@@ -1,0 +1,648 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      { "name": "wstEth", "type": "address", "internalType": "address" },
+      { "name": "wnative", "type": "address", "internalType": "address" },
+      { "name": "ccipRouter", "type": "address", "internalType": "address" },
+      { "name": "initialAdmin", "type": "address", "internalType": "address" }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  { "name": "AccessControlBadConfirmation", "type": "error", "inputs": [] },
+  {
+    "name": "AccessControlUnauthorizedAccount",
+    "type": "error",
+    "inputs": [
+      { "name": "account", "type": "address", "internalType": "address" },
+      { "name": "neededRole", "type": "bytes32", "internalType": "bytes32" }
+    ]
+  },
+  {
+    "name": "AddressEmptyCode",
+    "type": "error",
+    "inputs": [
+      { "name": "target", "type": "address", "internalType": "address" }
+    ]
+  },
+  {
+    "name": "AddressInsufficientBalance",
+    "type": "error",
+    "inputs": [
+      { "name": "account", "type": "address", "internalType": "address" }
+    ]
+  },
+  { "name": "CCIPBaseInvalidParameters", "type": "error", "inputs": [] },
+  {
+    "name": "CCIPDefensiveReceiverInsufficientGas",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "CCIPDefensiveReceiverMessageNotFound",
+    "type": "error",
+    "inputs": [
+      { "name": "messageId", "type": "bytes32", "internalType": "bytes32" }
+    ]
+  },
+  {
+    "name": "CCIPDefensiveReceiverMismatchedMessage",
+    "type": "error",
+    "inputs": [
+      { "name": "messageId", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "hash", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "expectedHash", "type": "bytes32", "internalType": "bytes32" }
+    ]
+  },
+  {
+    "name": "CCIPDefensiveReceiverOnlyCCIPRouter",
+    "type": "error",
+    "inputs": []
+  },
+  { "name": "CCIPDefensiveReceiverOnlySelf", "type": "error", "inputs": [] },
+  {
+    "name": "CCIPDefensiveReceiverUnauthorizedSender",
+    "type": "error",
+    "inputs": [
+      { "name": "sender", "type": "bytes", "internalType": "bytes" },
+      { "name": "expectedSender", "type": "bytes", "internalType": "bytes" }
+    ]
+  },
+  {
+    "name": "CCIPDefensiveReceiverUnsupportedChain",
+    "type": "error",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  { "name": "CCIPDefensiveReceiverZeroAddress", "type": "error", "inputs": [] },
+  {
+    "name": "CustomReceiverInvalidFeeAmount",
+    "type": "error",
+    "inputs": [
+      { "name": "feeAmount", "type": "uint256", "internalType": "uint256" },
+      {
+        "name": "expectedFeeAmount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  { "name": "CustomReceiverInvalidParameters", "type": "error", "inputs": [] },
+  {
+    "name": "CustomReceiverInvalidTokenAmount",
+    "type": "error",
+    "inputs": [
+      { "name": "amount", "type": "uint256", "internalType": "uint256" },
+      { "name": "expectedAmount", "type": "uint256", "internalType": "uint256" }
+    ]
+  },
+  {
+    "name": "CustomReceiverInvalidTokenAmounts",
+    "type": "error",
+    "inputs": []
+  },
+  {
+    "name": "CustomReceiverNoAdapter",
+    "type": "error",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  { "name": "CustomReceiverOnlyWNative", "type": "error", "inputs": [] },
+  { "name": "FailedInnerCall", "type": "error", "inputs": [] },
+  {
+    "name": "FeeCodecInvalidDataLength",
+    "type": "error",
+    "inputs": [
+      { "name": "length", "type": "uint256", "internalType": "uint256" },
+      { "name": "expectedLength", "type": "uint256", "internalType": "uint256" }
+    ]
+  },
+  { "name": "InvalidInitialization", "type": "error", "inputs": [] },
+  {
+    "name": "LidoCustomReceiverInvalidParameters",
+    "type": "error",
+    "inputs": []
+  },
+  { "name": "NotInitializing", "type": "error", "inputs": [] },
+  { "name": "ReentrancyGuardReentrantCall", "type": "error", "inputs": [] },
+  {
+    "name": "SafeERC20FailedOperation",
+    "type": "error",
+    "inputs": [
+      { "name": "token", "type": "address", "internalType": "address" }
+    ]
+  },
+  { "name": "TokenHelperNativeTransferFailed", "type": "error", "inputs": [] },
+  {
+    "name": "AdapterSet",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "indexed": true,
+        "internalType": "uint64"
+      },
+      {
+        "name": "adapter",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "Initialized",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "version",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "MessageFailed",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "messageId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "message",
+        "type": "tuple",
+        "indexed": false,
+        "components": [
+          { "name": "messageId", "type": "bytes32", "internalType": "bytes32" },
+          {
+            "name": "sourceChainSelector",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          { "name": "sender", "type": "bytes", "internalType": "bytes" },
+          { "name": "data", "type": "bytes", "internalType": "bytes" },
+          {
+            "name": "destTokenAmounts",
+            "type": "tuple[]",
+            "components": [
+              { "name": "token", "type": "address", "internalType": "address" },
+              { "name": "amount", "type": "uint256", "internalType": "uint256" }
+            ],
+            "internalType": "struct Client.EVMTokenAmount[]"
+          }
+        ],
+        "internalType": "struct Client.Any2EVMMessage"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "MessageRecovered",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "messageId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "MessageSucceeded",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "messageId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "RoleAdminChanged",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "previousAdminRole",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "newAdminRole",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "RoleGranted",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "RoleRevoked",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "role",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "account",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "sender",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "SenderSet",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "indexed": true,
+        "internalType": "uint64"
+      },
+      {
+        "name": "sender",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "TokensRecovered",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "messageId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "CCIP_ROUTER",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "DEFAULT_ADMIN_ROLE",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "MIN_FAILED_MESSAGE_GAS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint32", "internalType": "uint32" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "WNATIVE",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "WSTETH",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "ccipReceive",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "message",
+        "type": "tuple",
+        "components": [
+          { "name": "messageId", "type": "bytes32", "internalType": "bytes32" },
+          {
+            "name": "sourceChainSelector",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          { "name": "sender", "type": "bytes", "internalType": "bytes" },
+          { "name": "data", "type": "bytes", "internalType": "bytes" },
+          {
+            "name": "destTokenAmounts",
+            "type": "tuple[]",
+            "components": [
+              { "name": "token", "type": "address", "internalType": "address" },
+              { "name": "amount", "type": "uint256", "internalType": "uint256" }
+            ],
+            "internalType": "struct Client.EVMTokenAmount[]"
+          }
+        ],
+        "internalType": "struct Client.Any2EVMMessage"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "getAdapter",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getFailedMessageHash",
+    "type": "function",
+    "inputs": [
+      { "name": "messageId", "type": "bytes32", "internalType": "bytes32" }
+    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getRoleAdmin",
+    "type": "function",
+    "inputs": [
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" }
+    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getSender",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "outputs": [{ "name": "", "type": "bytes", "internalType": "bytes" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "grantRole",
+    "type": "function",
+    "inputs": [
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "account", "type": "address", "internalType": "address" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "hasRole",
+    "type": "function",
+    "inputs": [
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "account", "type": "address", "internalType": "address" }
+    ],
+    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "initialize",
+    "type": "function",
+    "inputs": [
+      { "name": "initialAdmin", "type": "address", "internalType": "address" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "processMessage",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "message",
+        "type": "tuple",
+        "components": [
+          { "name": "messageId", "type": "bytes32", "internalType": "bytes32" },
+          {
+            "name": "sourceChainSelector",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          { "name": "sender", "type": "bytes", "internalType": "bytes" },
+          { "name": "data", "type": "bytes", "internalType": "bytes" },
+          {
+            "name": "destTokenAmounts",
+            "type": "tuple[]",
+            "components": [
+              { "name": "token", "type": "address", "internalType": "address" },
+              { "name": "amount", "type": "uint256", "internalType": "uint256" }
+            ],
+            "internalType": "struct Client.EVMTokenAmount[]"
+          }
+        ],
+        "internalType": "struct Client.Any2EVMMessage"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "recoverTokens",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "message",
+        "type": "tuple",
+        "components": [
+          { "name": "messageId", "type": "bytes32", "internalType": "bytes32" },
+          {
+            "name": "sourceChainSelector",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          { "name": "sender", "type": "bytes", "internalType": "bytes" },
+          { "name": "data", "type": "bytes", "internalType": "bytes" },
+          {
+            "name": "destTokenAmounts",
+            "type": "tuple[]",
+            "components": [
+              { "name": "token", "type": "address", "internalType": "address" },
+              { "name": "amount", "type": "uint256", "internalType": "uint256" }
+            ],
+            "internalType": "struct Client.EVMTokenAmount[]"
+          }
+        ],
+        "internalType": "struct Client.Any2EVMMessage"
+      },
+      { "name": "to", "type": "address", "internalType": "address" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "renounceRole",
+    "type": "function",
+    "inputs": [
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      {
+        "name": "callerConfirmation",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "retryFailedMessage",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "message",
+        "type": "tuple",
+        "components": [
+          { "name": "messageId", "type": "bytes32", "internalType": "bytes32" },
+          {
+            "name": "sourceChainSelector",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          { "name": "sender", "type": "bytes", "internalType": "bytes" },
+          { "name": "data", "type": "bytes", "internalType": "bytes" },
+          {
+            "name": "destTokenAmounts",
+            "type": "tuple[]",
+            "components": [
+              { "name": "token", "type": "address", "internalType": "address" },
+              { "name": "amount", "type": "uint256", "internalType": "uint256" }
+            ],
+            "internalType": "struct Client.EVMTokenAmount[]"
+          }
+        ],
+        "internalType": "struct Client.Any2EVMMessage"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "revokeRole",
+    "type": "function",
+    "inputs": [
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "account", "type": "address", "internalType": "address" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "setAdapter",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      { "name": "adapter", "type": "address", "internalType": "address" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "setSender",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "destChainSelector",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      { "name": "sender", "type": "bytes", "internalType": "bytes" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "supportsInterface",
+    "type": "function",
+    "inputs": [
+      { "name": "interfaceId", "type": "bytes4", "internalType": "bytes4" }
+    ],
+    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
+    "stateMutability": "view"
+  },
+  { "type": "receive", "stateMutability": "payable" }
+]
