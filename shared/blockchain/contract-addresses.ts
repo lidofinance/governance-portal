@@ -656,6 +656,10 @@ export const CrossChainController: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x93559892D3C7F66DE4570132d68b69BD3c369A7C',
 };
 
+export const LidoCustomReceiver: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x6F357d53d6bE3238180316BA5F8f11467e164588',
+};
+
 export const BuybackExecutor: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x6c213ca5A10Cc26548C742229569B4AeD2A9C9B7',
 };

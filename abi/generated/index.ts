@@ -89,6 +89,7 @@ export * from './IrmRouter';
 export * from './L1ERC20TokenBridge';
 export * from './LazyOracle';
 export * from './LegacyOracle';
+export * from './LidoCustomReceiver';
 export * from './LidoDAO';
 export * from './LidoLend';
 export * from './LidoLendActivateMarket';
