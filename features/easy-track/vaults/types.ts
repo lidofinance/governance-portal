@@ -7,6 +7,11 @@ export type VaultData = {
   reservationFeeBP: number;
   badDebtEth: bigint;
   jailStatus: boolean;
+  tierFees: {
+    infraFeeBP: number;
+    liquidityFeeBP: number;
+    reservationFeeBP: number;
+  } | null;
 };
 
 export type TierParams = {
