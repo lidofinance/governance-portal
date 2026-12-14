@@ -73,7 +73,9 @@ export const formParts = createMotionFormPart({
   Component: ({ fieldNames, submitAction }) => {
     const { chainId } = useLidoSDK();
 
-    const { vaultsDataMap, getVaultData } = useVaultsDataMap();
+    const { vaultsDataMap, getVaultData } = useVaultsDataMap({
+      includeTierFees: true,
+    });
 
     const factoryContract = useReadContract(UpdateVaultsFeesInOperatorGrid);
 
@@ -136,17 +138,17 @@ export const formParts = createMotionFormPart({
 
           const maxInfraFeeBP = Math.min(
             factoryData.maxInfraFeeBP,
-            vaultTierInfo ? vaultTierInfo.infraFeeBP : MAX_FEE_BP,
+            vaultTierInfo?.tierFees?.infraFeeBP ?? MAX_FEE_BP,
             MAX_FEE_BP,
           );
           const maxLiquidityFeeBP = Math.min(
             factoryData.maxLiquidityFeeBP,
-            vaultTierInfo ? vaultTierInfo.liquidityFeeBP : MAX_FEE_BP,
+            vaultTierInfo?.tierFees?.liquidityFeeBP ?? MAX_FEE_BP,
             MAX_FEE_BP,
           );
           const maxReservationFeeBP = Math.min(
             factoryData.maxReservationFeeBP,
-            vaultTierInfo ? vaultTierInfo.reservationFeeBP : MAX_FEE_BP,
+            vaultTierInfo?.tierFees?.reservationFeeBP ?? MAX_FEE_BP,
             MAX_FEE_BP,
           );
 

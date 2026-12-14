@@ -26,6 +26,7 @@ const DISCONNECT_NOT_INITIATED = 0xffffffffffffn;
 type OptionalDataParams = {
   includeBadDebt?: boolean;
   includeJailStatus?: boolean;
+  includeTierFees?: boolean;
 };
 
 export const useVaultsDataMap = (params?: OptionalDataParams) => {
@@ -94,6 +95,18 @@ export const useVaultsDataMap = (params?: OptionalDataParams) => {
           ]);
         }
 
+        let tierFees: VaultData['tierFees'] = null;
+        if (params?.includeTierFees) {
+          const tierInfo = await operatorGrid.readContract('vaultTierInfo', [
+            lowerAddress as Address,
+          ]);
+          tierFees = {
+            infraFeeBP: Number(tierInfo[5]),
+            liquidityFeeBP: Number(tierInfo[6]),
+            reservationFeeBP: Number(tierInfo[7]),
+          };
+        }
+
         // Source: VaultHub.sol - see isVaultConnected function
         const isVaultConnected = vaultData.vaultIndex !== 0n;
 
@@ -111,6 +124,7 @@ export const useVaultsDataMap = (params?: OptionalDataParams) => {
           reservationFeeBP: vaultData.reservationFeeBP,
           badDebtEth,
           jailStatus,
+          tierFees,
         };
 
         setState({ [lowerAddress]: result });
