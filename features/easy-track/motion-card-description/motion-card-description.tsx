@@ -69,6 +69,7 @@ import { LidoLendExitBookActions } from './motion-descriptions/lido-lend-exit-bo
 import { LidoLendRiskStewardActions } from './motion-descriptions/lido-lend-risk-steward-actions';
 import { LidoLendActivateMarket } from './motion-descriptions/lido-lend-activate-market';
 import { LidoLendApplyIrmConfig } from './motion-descriptions/lido-lend-apply-irm-config';
+import { ExecuteTreasuryRoleTransactions } from './motion-descriptions/execute-treasury-role-transactions';
 import { Abi } from 'viem';
 import { MotionDescriptionProps } from './types';
 
@@ -229,6 +230,8 @@ const MOTION_DESCRIPTIONS: Record<
   [MotionType.LidoLendActivateMarket]: LidoLendActivateMarket,
 
   [MotionType.LidoLendApplyIrmConfig]: LidoLendApplyIrmConfig,
+
+  [MotionType.ExecuteTreasuryRoleTransactions]: ExecuteTreasuryRoleTransactions,
 };
 
 type Props = {
