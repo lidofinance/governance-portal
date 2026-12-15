@@ -141,6 +141,18 @@ export const PhaseTooltip = styled(Tooltip)`
   }
 `;
 
+export const FlaggedTooltip = styled(Tooltip)`
+  && {
+    max-width: 320px;
+
+    @media (max-width: ${VOTE_CARD_MOBILE_MAX_WIDTH}px) {
+      left: 16px !important;
+      right: 16px;
+      max-width: unset;
+    }
+  }
+`;
+
 export const TooltipText = styled.div`
   font-size: 12px;
 `;

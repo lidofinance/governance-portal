@@ -32,7 +32,7 @@ FROM node:24-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache curl=~8 
     
-# ISR writes rendered pages into .next/server/pages, so .next must belong to node; the rest keeps stage ownership
+# ISR is memory-only (config/isr-memory-cache.cjs); .next stays owned by node until other runtime writes are ruled out
 COPY --from=production-deps /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
 COPY --from=build /app/public ./public
@@ -46,6 +46,7 @@ COPY --from=build \
   ./
 COPY --from=build /app/config/to-boolean.mjs ./config/to-boolean.mjs
 COPY --from=build /app/config/csp/policy.mjs ./config/csp/policy.mjs
+COPY --from=build /app/config/isr-memory-cache.cjs ./config/isr-memory-cache.cjs
 COPY --from=build \
   /app/scripts/build-dynamics.mjs \
   /app/scripts/log-environment-variables.mjs \

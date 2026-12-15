@@ -29,7 +29,7 @@ export const CACHE_CONTROL_HEADER = 'x-cache-control';
 export const CACHE_CONTROL_PAGES = [
   '/',
   '/manifest.json',
-  '/favicon:size*',
+  '/favicon:size',
   '/apple-touch-icon.png',
   '/delegates/:file*',
   '/runtime/window-env.js',
@@ -109,6 +109,9 @@ export default withBundleAnalyzer({
     // Presumably, it is true by default in next v13 and won't be needed
     esmExternals: true,
     newNextLinkBehavior: true,
+    incrementalCacheHandlerPath: fileURLToPath(
+      new URL('config/isr-memory-cache.cjs', import.meta.url),
+    ),
   },
   webpack(config) {
     config.module.rules.push(
@@ -186,7 +189,7 @@ export default withBundleAnalyzer({
         ],
       },
       {
-        source: '/proposals-events/:chainId/chunk-:rest*.json',
+        source: '/proposals-events/:chainId/chunk-:rest.json',
         headers: [
           {
             key: 'Cache-Control',
@@ -215,7 +218,7 @@ export default withBundleAnalyzer({
         ],
       },
       {
-        source: '/votes-events/:chainId/:votingAddress/chunk-:rest*.json',
+        source: '/votes-events/:chainId/:votingAddress/chunk-:rest.json',
         headers: [
           {
             key: 'Cache-Control',

@@ -1,4 +1,4 @@
-import { GetStaticPaths } from 'next';
+import { GetStaticPaths, GetStaticProps } from 'next';
 import { useRouter } from 'next/router';
 import { Layout } from 'shared/components';
 import { getDefaultStaticProps } from 'utils-api/get-default-static-props';
@@ -17,7 +17,19 @@ export const getStaticPaths: GetStaticPaths = async () => {
   };
 };
 
-export const getStaticProps = getDefaultStaticProps();
+export const getStaticProps: GetStaticProps = getDefaultStaticProps(
+  async ({ params }) => {
+    if (!isNumericId(params?.id)) {
+      return {
+        notFound: true,
+      };
+    }
+
+    return {
+      props: {},
+    };
+  },
+);
 
 export default function VotePage() {
   const { query } = useRouter();

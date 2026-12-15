@@ -13,6 +13,13 @@ const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
 // cannot import from next.config.mjs because this will break env load
 const CACHE_CONTROL_HEADER = 'x-cache-control';
+// ISR keeps an entry per unique path forever, sized by the path
+const MAX_PATHNAME_LENGTH = 256;
+
+const getPathnameLength = (url) => {
+  const queryStart = url.indexOf('?');
+  return queryStart === -1 ? url.length : queryStart;
+};
 
 // allows us to override cache-control header
 const overrideSetHeader = (res) => {
@@ -56,6 +63,12 @@ app
         });
 
     const server = createServer(async (req, res) => {
+      if (getPathnameLength(req.url) > MAX_PATHNAME_LENGTH) {
+        res.statusCode = 414;
+        res.end();
+        return;
+      }
+
       // Be sure to pass `true` as the second argument to `url.parse`.
       // This tells it to parse the query portion of the URL.
       const parsedUrl = parse(req.url, true);

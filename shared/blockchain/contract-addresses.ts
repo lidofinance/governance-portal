@@ -254,6 +254,14 @@ export const AragonVoting: ChainAddressMap = {
   },
 };
 
+export const VoteLabels: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x8dB97fbb4d7468c264DA42F0544c53bACCBD0a42',
+  [CHAINS.Hoodi]: {
+    actual: '0x6CEECe915Ca2745c172dCF446FF36d8e7fD46C7C',
+    test: '0x264aEc065Ce1598642bd93479E384D7Ce277Bb8c',
+  },
+};
+
 export const DualGovernance: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xc1db28b3301331277e307fdcff8de28242a4486e',
   [CHAINS.Hoodi]: {
@@ -642,6 +650,14 @@ export const OracleRouter: ChainAddressMap = {
 export const TokenRateNotifier: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xbe05d12Fd10919F1881125006523452F6aFF791b',
   [CHAINS.Hoodi]: '0xe2d1307a8e0eb6996eE9eB6FB5949124F17EDf65',
+};
+
+export const CrossChainController: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x93559892D3C7F66DE4570132d68b69BD3c369A7C',
+};
+
+export const LidoCustomReceiver: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x6F357d53d6bE3238180316BA5F8f11467e164588',
 };
 
 export const BuybackExecutor: ChainAddressMap = {

@@ -1,4 +1,5 @@
-import { GetStaticPaths } from 'next';
+import { GetStaticPaths, GetStaticProps } from 'next';
+import { isAddress } from 'viem';
 import { Loader } from '@lidofinance/lido-ui';
 import { useCowOrderData } from '@stonks/hooks/use-cow-order-data';
 import { useStonksOrderData } from '@stonks/hooks/use-stonks-order-data';
@@ -16,7 +17,20 @@ export const getStaticPaths: GetStaticPaths = async () => {
   };
 };
 
-export const getStaticProps = getDefaultStaticProps();
+export const getStaticProps: GetStaticProps = getDefaultStaticProps(
+  async ({ params }) => {
+    const orderAddress = params?.orderAddress;
+    if (typeof orderAddress !== 'string' || !isAddress(orderAddress)) {
+      return {
+        notFound: true,
+      };
+    }
+
+    return {
+      props: {},
+    };
+  },
+);
 
 export default function StonksOrderPage() {
   const [orderAddress] = useParsedQuery('orderAddress');

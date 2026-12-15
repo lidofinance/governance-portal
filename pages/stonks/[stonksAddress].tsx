@@ -1,4 +1,5 @@
-import { GetStaticPaths } from 'next';
+import { GetStaticPaths, GetStaticProps } from 'next';
+import { isAddress } from 'viem';
 import { STONKS_MAP } from '@stonks/addresses';
 import { StonksPlaceOrderForm } from '@stonks/place-order-form';
 import { ErrorBox } from '@stonks/styles';
@@ -15,7 +16,23 @@ export const getStaticPaths: GetStaticPaths = async () => {
   };
 };
 
-export const getStaticProps = getDefaultStaticProps();
+export const getStaticProps: GetStaticProps = getDefaultStaticProps(
+  async ({ params }) => {
+    const stonksAddress = params?.stonksAddress;
+    if (
+      typeof stonksAddress !== 'string' ||
+      !isAddress(stonksAddress, { strict: false })
+    ) {
+      return {
+        notFound: true,
+      };
+    }
+
+    return {
+      props: {},
+    };
+  },
+);
 
 export default function StonksDetailsPage() {
   const { chainId } = useLidoSDK();

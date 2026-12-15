@@ -17,6 +17,14 @@ import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 import { COW_API_URL } from 'shared/external-urls';
 import { setTestnetOrder } from 'utils-api/testnet-mock-store';
 
+export const config = {
+  api: {
+    bodyParser: {
+      sizeLimit: '10kb',
+    },
+  },
+};
+
 const ALLOWED_KIND = 'sell';
 const ALLOWED_SIGNING_SCHEME = 'eip1271';
 const ALLOWED_TOKEN_BALANCE = 'erc20';
