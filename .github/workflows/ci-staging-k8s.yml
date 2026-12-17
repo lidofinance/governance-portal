@@ -21,4 +21,5 @@ jobs:
       target: staging
       harbor_project: team-daotech
       image: governance-portal
+      dockerfile: Dockerfile.dhi
     secrets: inherit
