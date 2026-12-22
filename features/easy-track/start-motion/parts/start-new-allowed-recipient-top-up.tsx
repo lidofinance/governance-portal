@@ -48,6 +48,7 @@ import { validateTransitionLimit } from '../../utils/validate-transition-limit';
 import { checkInputsGreaterThanLimit } from '../../utils/check-inputs-greater-than-limit';
 import { periodLimitError } from './start-new-top-up-with-limits-and-custom-token';
 import { useIsTrustedCaller } from '../../hooks/use-is-trusted-caller';
+import { WrapgateNotice } from '../../wrapgate-notice';
 
 type Program = {
   address: string;
@@ -244,6 +245,11 @@ export const formParts = ({
                     ))}
                   </SelectHookForm>
                 </Fieldset>
+                <WrapgateNotice
+                  address={selectedPrograms[i]?.address}
+                  tokenLabel={token.label}
+                  testId={`form-${i}`}
+                />
 
                 <Fieldset>
                   <InputHookForm

@@ -23,6 +23,7 @@ export const ABI_EXCEPTIONS = {
   StethRewardProgramRegistry: abis.allowedRecipientsRegistryAbi,
   StethGasSupplyRegistry: abis.allowedRecipientsRegistryAbi,
   RewardsShareProgramRegistry: abis.allowedRecipientsRegistryAbi,
+  RewardsShareWrapgateFactory: abis.wrapgateFactoryAbi,
   SandboxAllowedRecipientsRegistry: abis.registryWithLimitsAbi,
   LegoStablesRegistry: abis.registryWithLimitsAbi,
   LegoLDORegistry: abis.registryWithLimitsAbi,

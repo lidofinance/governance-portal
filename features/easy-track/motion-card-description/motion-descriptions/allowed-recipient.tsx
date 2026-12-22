@@ -15,17 +15,26 @@ import { addAllowedRecipientAbi } from 'abi/generated/AddAllowedRecipient';
 import { topUpAllowedRecipientsAbi } from 'abi/generated/TopUpAllowedRecipients';
 import { removeAllowedRecipientAbi } from 'abi/generated/RemoveAllowedRecipient';
 import { AddressPopInline } from 'shared/components/address-pop-inline';
+import { WrapgateNotice } from '../../wrapgate-notice';
 
 export const AllowedRecipientAdd = ({
   callData,
   motionType,
+  motionId,
 }: MotionDescriptionProps<typeof addAllowedRecipientAbi>) => {
+  const token = useTokenByTopUpType({ registryType: motionType });
   const name = MotionTypeDisplayNames[motionType];
 
   return (
     <div>
       {name} <b>&#34;{callData[1]}&#34;</b> with address{' '}
       <AddressPopInline address={callData[0]} />
+      <WrapgateNotice
+        address={callData[0]}
+        tokenLabel={token.label}
+        testId={`${motionId}`}
+        isInline
+      />
     </div>
   );
 };
@@ -63,7 +72,9 @@ export const AllowedRecipientTopUp = ({
 export const AllowedRecipientRemove = ({
   callData,
   motionType,
+  motionId,
 }: MotionDescriptionProps<typeof removeAllowedRecipientAbi>) => {
+  const token = useTokenByTopUpType({ registryType: motionType });
   const { data: allowedRecipients } = useAllowedRecipients({
     registryType: motionType,
   });
@@ -81,6 +92,12 @@ export const AllowedRecipientRemove = ({
     <div>
       {name} <b>{program?.title}</b> with address{' '}
       <AddressPopInline address={callData} />
+      <WrapgateNotice
+        address={callData}
+        tokenLabel={token.label}
+        testId={`${motionId}`}
+        isInline
+      />
     </div>
   );
 };
