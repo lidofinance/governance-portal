@@ -23,26 +23,34 @@ export const WrapgateNotice = ({
     isSteth,
   );
   const wrapgateRecipient = wrapgateRecipients?.[addresses[0]];
-  const Container = isInline ? 'div' : MotionInfoBox;
 
   if (!isSteth) {
     return null;
   }
 
   if (wrapgateRecipient) {
-    return (
-      <Container data-testid={`wrapgateRecipient-${testId}`}>
-        Wrapgate: final wstETH recipient is{' '}
-        <AddressPopInline address={wrapgateRecipient} />
-      </Container>
+    const recipientTestId = `wrapgateRecipient-${testId}`;
+    const recipient = <AddressPopInline address={wrapgateRecipient} />;
+    return isInline ? (
+      <span data-testid={recipientTestId}>
+        {' '}
+        (Wrapgate, wraps to wstETH for {recipient})
+      </span>
+    ) : (
+      <MotionInfoBox data-testid={recipientTestId}>
+        Wrapgate: wraps stETH to wstETH for {recipient}
+      </MotionInfoBox>
     );
   }
 
   if (isError) {
-    return (
-      <Container data-testid={`wrapgateCheckFailed-${testId}`}>
+    const failedTestId = `wrapgateCheckFailed-${testId}`;
+    return isInline ? (
+      <span data-testid={failedTestId}> (Wrapgate check failed)</span>
+    ) : (
+      <MotionInfoBox data-testid={failedTestId}>
         Wrapgate check failed
-      </Container>
+      </MotionInfoBox>
     );
   }
 
