@@ -17,12 +17,17 @@ import {
   isAddress,
   parseAbiParameters,
 } from 'viem';
-import { useAllowedRecipients } from '../../hooks/use-registry-with-limits';
+import {
+  useAllowedRecipients,
+  useTokenByTopUpType,
+} from '../../hooks/use-registry-with-limits';
 import { useMemo } from 'react';
+import { useFormContext } from 'react-hook-form';
 import { PageLoader } from 'shared/components/page-loader';
 import { Fieldset, MessageBox } from './style';
 import { InputHookForm } from 'shared/hook-form/input-hook-form';
 import { useIsTrustedCaller } from '../../hooks/use-is-trusted-caller';
+import { WrapgateNotice } from '../../wrapgate-notice';
 
 export const ALLOWED_RECIPIENT_ADD_MAP = {
   [MotionType.StethRewardProgramAdd]: {
@@ -79,6 +84,8 @@ export const formParts = ({
     }),
     Component: ({ fieldNames, submitAction }) => {
       const allowedRecipients = useAllowedRecipients({ registryType });
+      const token = useTokenByTopUpType({ registryType });
+      const { watch } = useFormContext();
 
       const { isTrustedCallerConnected, isTrustedCallerLoading } =
         useIsTrustedCaller(ALLOWED_RECIPIENT_ADD_MAP[registryType].evmContract);
@@ -125,6 +132,11 @@ export const formParts = ({
               }}
             />
           </Fieldset>
+          <WrapgateNotice
+            address={watch(fieldNames.address)}
+            tokenLabel={token.label}
+            testId="form-0"
+          />
 
           {submitAction}
         </>

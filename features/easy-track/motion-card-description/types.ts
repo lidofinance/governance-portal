@@ -52,6 +52,7 @@ export type MotionDescriptionProps<T extends Abi> = {
   }[keyof typeof MOTION_TYPE_ABI_MAP];
   callData: DecodeCallData<T>;
   isOnChain: boolean | undefined;
+  motionId: bigint;
 };
 
 /**
