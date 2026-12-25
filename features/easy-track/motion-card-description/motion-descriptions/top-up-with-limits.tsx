@@ -44,6 +44,7 @@ export const TopUpWithLimits = ({
             {token.label}
             <WrapgateNotice
               address={address}
+              batchAddresses={callData[0]}
               tokenLabel={token.label}
               testId={`${motionId}-${i}`}
               isInline

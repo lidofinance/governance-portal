@@ -1,10 +1,11 @@
-import { isAddress } from 'viem';
+import { Address, isAddress } from 'viem';
 import { AddressPopInline } from 'shared/components/address-pop-inline';
 import { useWrapgateRecipients } from '../hooks/use-wrapgate-recipients';
 import { MotionInfoBox } from '../start-motion/parts/style';
 
 type Props = {
   address: string | undefined;
+  batchAddresses?: readonly Address[];
   tokenLabel: string;
   testId: string;
   isInline?: boolean;
@@ -12,17 +13,19 @@ type Props = {
 
 export const WrapgateNotice = ({
   address,
+  batchAddresses,
   tokenLabel,
   testId,
   isInline,
 }: Props) => {
-  const addresses = address && isAddress(address) ? [address] : [];
+  const validAddress = address && isAddress(address) ? address : undefined;
+  const addresses = batchAddresses ?? (validAddress ? [validAddress] : []);
   const isSteth = tokenLabel === 'stETH';
   const { data: wrapgateRecipients, isError } = useWrapgateRecipients(
     addresses,
     isSteth,
   );
-  const wrapgateRecipient = wrapgateRecipients?.[addresses[0]];
+  const wrapgateRecipient = validAddress && wrapgateRecipients?.[validAddress];
 
   if (!isSteth) {
     return null;
