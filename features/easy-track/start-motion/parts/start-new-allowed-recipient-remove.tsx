@@ -10,7 +10,11 @@ import {
   createMotionFormPart,
   PopulateTxArgs,
 } from './create-motion-form-part';
-import { useAllowedRecipients } from '../../hooks/use-registry-with-limits';
+import { useFormContext } from 'react-hook-form';
+import {
+  useAllowedRecipients,
+  useTokenByTopUpType,
+} from '../../hooks/use-registry-with-limits';
 import { Fieldset, MessageBox } from './style';
 import { Option } from '@lidofinance/lido-ui';
 import { PageLoader } from 'shared/components/page-loader';
@@ -22,6 +26,7 @@ import {
   parseAbiParameters,
 } from 'viem';
 import { useIsTrustedCaller } from '@easy-track/hooks/use-is-trusted-caller';
+import { WrapgateNotice } from '../../wrapgate-notice';
 
 export const ALLOWED_RECIPIENT_REMOVE_MAP = {
   [MotionType.StethRewardProgramRemove]: {
@@ -76,6 +81,8 @@ export const formParts = ({
     }),
     Component: ({ fieldNames, submitAction }) => {
       const allowedRecipients = useAllowedRecipients({ registryType });
+      const token = useTokenByTopUpType({ registryType });
+      const { watch } = useFormContext();
 
       const { isTrustedCallerConnected, isTrustedCallerLoading } =
         useIsTrustedCaller(
@@ -107,6 +114,11 @@ export const formParts = ({
               ))}
             </SelectHookForm>
           </Fieldset>
+          <WrapgateNotice
+            address={watch(fieldNames.address)}
+            tokenLabel={token.label}
+            testId="form-0"
+          />
 
           {submitAction}
         </>

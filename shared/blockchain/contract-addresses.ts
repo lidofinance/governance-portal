@@ -775,3 +775,8 @@ export const CSMCommittee: ChainAddressMap = {
 export const ConsolidationBus: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xd907ce33b4be423823d1cffe80bd147e8b8554c8',
 };
+
+export const RewardsShareWrapgateFactory: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0xDDBA0243f1e46283A67EAAa50f08672e739D363B',
+  [CHAINS.Hoodi]: '0x8F85aE8708d82603E3876e52A5bCdf8A2e4257eA',
+};

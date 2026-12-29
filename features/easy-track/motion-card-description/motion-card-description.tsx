@@ -283,6 +283,7 @@ export const MotionDescription = ({ motion }: Props) => {
           callData={callData}
           isOnChain={motion.isOnChain}
           motionType={motionType}
+          motionId={motion.id}
         />
       </ErrorBoundary>
     </Text>
