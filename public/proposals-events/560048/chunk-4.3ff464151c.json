@@ -550,5 +550,143 @@
       "scheduledAt": 1796834832,
       "status": 3
     }
+  },
+  "49": {
+    "proposalSubmittedEvent": {
+      "eventName": "ProposalSubmitted",
+      "args": {
+        "proposerAccount": "0x49B3512c44891bef83F8967d075121Bd1b07a01B",
+        "proposalId": "49",
+        "metadata": "Upgrade the protocol on Hoodi for the Gloas hard fork (LIP-43): fork-aware verifiers, oracle consensus versions and sanity limits"
+      },
+      "address": "0x9caaccc62c66d817cc59c44780d1b722359795bf",
+      "topics": [
+        "0x232ce03ddb9384ef5aeb6333cad16b1c7e68e1977e0e6e5a3666e934569a15fc",
+        "0x00000000000000000000000049b3512c44891bef83f8967d075121bd1b07a01b",
+        "0x0000000000000000000000000000000000000000000000000000000000000031"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000008155706772616465207468652070726f746f636f6c206f6e20486f6f646920666f722074686520476c6f6173206861726420666f726b20284c49502d3433293a20666f726b2d6177617265207665726966696572732c206f7261636c6520636f6e73656e7375732076657273696f6e7320616e642073616e697479206c696d69747300000000000000000000000000000000000000000000000000000000000000",
+      "blockNumber": "4191716",
+      "transactionHash": "0xee6da914f87e482c4277c0df114cf48c98f0af981480cbcc02e6169a9054ed17",
+      "transactionIndex": 17,
+      "blockHash": "0x62800ea94f24eecb70c2d2e10d1db2b0052ad89ce2173fd4d8c48c3b8e4a4b9d",
+      "blockTimestamp": "1796994120",
+      "logIndex": 2,
+      "removed": false
+    },
+    "proposalScheduledEvent": {
+      "eventName": "ProposalScheduled",
+      "args": {
+        "id": "49"
+      },
+      "address": "0x0a5e22782c0bd4addf10d771f0bf0406b038282d",
+      "topics": [
+        "0x8b9c2cfee0d20895490bae51f33d88197032bb221b15e360155508136257569a",
+        "0x0000000000000000000000000000000000000000000000000000000000000031"
+      ],
+      "data": "0x",
+      "blockHash": "0x04dcb0f64d85f613378469b49fa46cb63f7d3cf1de6740d41ee900756c63b2ef",
+      "blockNumber": "4191734",
+      "blockTimestamp": "1796994348",
+      "transactionHash": "0x5a7e5a3939deab015a430ccec07a54012f37bf798066868ca048c66e5934fb6e",
+      "transactionIndex": 7,
+      "logIndex": 0,
+      "removed": false
+    },
+    "proposalExecutedEvent": {
+      "eventName": "ProposalExecuted",
+      "args": {
+        "id": "49"
+      },
+      "address": "0x0a5e22782c0bd4addf10d771f0bf0406b038282d",
+      "topics": [
+        "0x712ae1383f79ac853f8d882153778e0260ef8f03b504e2866e0593e04d2b291f",
+        "0x0000000000000000000000000000000000000000000000000000000000000031"
+      ],
+      "data": "0x",
+      "blockNumber": "4191745",
+      "transactionHash": "0xdcead0ca219071d7579f6efc9b4381b694fc22ff1db5b67a3615179667b17e0c",
+      "transactionIndex": 19,
+      "blockHash": "0x38d24039cc7386d5ed16e360c4585aec800cefecd9ed29c67f6650839ae8a19e",
+      "blockTimestamp": 1796994504,
+      "logIndex": 109,
+      "removed": false
+    },
+    "details": {
+      "id": "49",
+      "executor": "0x0eCc17597D292271836691358B22340b78F3035B",
+      "submittedAt": 1796994120,
+      "scheduledAt": 1796994348,
+      "status": 3
+    }
+  },
+  "50": {
+    "proposalSubmittedEvent": {
+      "eventName": "ProposalSubmitted",
+      "args": {
+        "proposerAccount": "0x49B3512c44891bef83F8967d075121Bd1b07a01B",
+        "proposalId": "50",
+        "metadata": "Set the stake share limit of CSM 0x02 to 4.5% on Hoodi"
+      },
+      "address": "0x9caaccc62c66d817cc59c44780d1b722359795bf",
+      "topics": [
+        "0x232ce03ddb9384ef5aeb6333cad16b1c7e68e1977e0e6e5a3666e934569a15fc",
+        "0x00000000000000000000000049b3512c44891bef83f8967d075121bd1b07a01b",
+        "0x0000000000000000000000000000000000000000000000000000000000000032"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000003653657420746865207374616b65207368617265206c696d6974206f662043534d203078303220746f20342e3525206f6e20486f6f646900000000000000000000",
+      "blockHash": "0xb078c523a4b5d6c20e043eba26253fb2152864935fd2a559b2a2caf2dff04a4e",
+      "blockNumber": "4237651",
+      "blockTimestamp": "1797597588",
+      "transactionHash": "0x901dbe23230eef086e31df73585393e54c5043efcdbc658a3a391517d1b2e951",
+      "transactionIndex": 15,
+      "logIndex": 3,
+      "removed": false
+    },
+    "proposalScheduledEvent": {
+      "eventName": "ProposalScheduled",
+      "args": {
+        "id": "50"
+      },
+      "address": "0x0a5e22782c0bd4addf10d771f0bf0406b038282d",
+      "topics": [
+        "0x8b9c2cfee0d20895490bae51f33d88197032bb221b15e360155508136257569a",
+        "0x0000000000000000000000000000000000000000000000000000000000000032"
+      ],
+      "data": "0x",
+      "blockHash": "0x389a31f16d200090ad5a6d14028a7e6de18dab2f1b165ed0883c4d543c372bac",
+      "blockNumber": "4237663",
+      "blockTimestamp": "1797597732",
+      "transactionHash": "0x2c80977e8a410c9004238639d5d0184a818042000340374c41b63df09c454020",
+      "transactionIndex": 42,
+      "logIndex": 46,
+      "removed": false
+    },
+    "proposalExecutedEvent": {
+      "eventName": "ProposalExecuted",
+      "args": {
+        "id": "50"
+      },
+      "address": "0x0a5e22782c0bd4addf10d771f0bf0406b038282d",
+      "topics": [
+        "0x712ae1383f79ac853f8d882153778e0260ef8f03b504e2866e0593e04d2b291f",
+        "0x0000000000000000000000000000000000000000000000000000000000000032"
+      ],
+      "data": "0x",
+      "blockHash": "0xbee394aa3dcf95e485b566939b93936b337787c09180515af8dda09536a8181c",
+      "blockNumber": "4237688",
+      "blockTimestamp": 1797598068,
+      "transactionHash": "0x8b7c4f542502000ac1b45e02b769e1022519ba4d08ec774cedc24c93107e84bd",
+      "transactionIndex": 23,
+      "logIndex": 21,
+      "removed": false
+    },
+    "details": {
+      "id": "50",
+      "executor": "0x0eCc17597D292271836691358B22340b78F3035B",
+      "submittedAt": 1797597588,
+      "scheduledAt": 1797597732,
+      "status": 3
+    }
   }
 }
