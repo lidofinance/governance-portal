@@ -50,38 +50,40 @@ const getChunkFileName = (chunkIndex, hash) =>
 const hashChunk = (jsonString) =>
   createHash('sha256').update(jsonString).digest('hex').slice(0, 10);
 
-const isCastVoteMoreRecent = (newVote, existing) => {
-  if (!existing) {
-    return true;
-  }
-  if (newVote.blockNumber > existing.blockNumber) {
-    return true;
-  }
-  if (newVote.blockNumber === existing.blockNumber) {
-    return newVote.transactionIndex > existing.transactionIndex;
-  }
-  return false;
-};
-
-const processCastVoteEvents = (castVoteEvents, delegateEvents) => {
+const processCastVoteEvents = async (
+  { castVoteEvents, attemptCastVoteAsDelegateEvents: delegateEvents },
+  voteId,
+  votingAddress,
+  publicClient,
+) => {
   if (castVoteEvents.length === 0) {
     return [];
   }
 
   const votesMap = {};
 
+  // Logs come in chain order, so the latest vote of each voter wins
   for (const event of castVoteEvents) {
-    const key = event.args.voter.toLowerCase();
-    if (isCastVoteMoreRecent(event, votesMap[key])) {
-      votesMap[key] = {
-        blockNumber: event.blockNumber,
-        transactionIndex: event.transactionIndex ?? 0,
-        voter: event.args.voter,
-        supports: event.args.supports,
-        stake: event.args.stake,
-      };
-    }
+    votesMap[event.args.voter.toLowerCase()] = {
+      blockNumber: event.blockNumber,
+      transactionIndex: event.transactionIndex,
+      logIndex: event.logIndex,
+      voter: event.args.voter,
+      supports: event.args.supports,
+      stake: event.args.stake,
+    };
   }
+
+  // AttemptCastVoteAsDelegate also lists voters the contract skipped,
+  // only the voter state (3, 4) tells whose vote was really cast by a delegate
+  const voters = Object.keys(votesMap);
+  const voterStates = await publicClient.readContract({
+    address: votingAddress,
+    abi: AragonVotingAbi,
+    functionName: 'getVoterStateMultipleAtVote',
+    args: [BigInt(voteId), voters],
+  });
+  const delegatedVoters = new Set(voters.filter((_, i) => voterStates[i] >= 3));
 
   const delegatedVotesMap = {};
 
@@ -97,8 +99,10 @@ const processCastVoteEvents = (castVoteEvents, delegateEvents) => {
       }
 
       if (
+        delegatedVoters.has(key) &&
         voteEvent.blockNumber === delegateEvent.blockNumber &&
-        voteEvent.transactionIndex === (delegateEvent.transactionIndex ?? 0)
+        voteEvent.transactionIndex === delegateEvent.transactionIndex &&
+        voteEvent.logIndex < delegateEvent.logIndex
       ) {
         nestedVotes.push({
           voter: voteEvent.voter,
@@ -478,9 +482,11 @@ const processVote = async (
       publicClient,
     );
 
-    const voteEvents = processCastVoteEvents(
-      castVoteData.castVoteEvents,
-      castVoteData.attemptCastVoteAsDelegateEvents,
+    const voteEvents = await processCastVoteEvents(
+      castVoteData,
+      voteData.id,
+      votingAddress,
+      publicClient,
     );
 
     console.debug(

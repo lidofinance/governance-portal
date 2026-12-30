@@ -134,6 +134,7 @@ export const fetchExecuteVoteEvent = async (
 const shapeCastVoteLog = (log) => ({
   blockNumber: log.blockNumber,
   transactionIndex: log.transactionIndex,
+  logIndex: log.logIndex,
   args: {
     voteId: log.args.voteId,
     voter: log.args.voter,
@@ -145,6 +146,7 @@ const shapeCastVoteLog = (log) => ({
 const shapeDelegateLog = (log) => ({
   blockNumber: log.blockNumber,
   transactionIndex: log.transactionIndex,
+  logIndex: log.logIndex,
   args: {
     voteId: log.args.voteId,
     delegate: log.args.delegate,

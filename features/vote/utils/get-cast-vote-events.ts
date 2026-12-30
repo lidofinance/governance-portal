@@ -1,5 +1,5 @@
 import { aragonVotingAbi } from 'abi/generated';
-import { VoteEvent } from 'shared/votes/types';
+import { VoteEvent, VoterState } from 'shared/votes/types';
 import type { Address, GetLogsReturnType, PublicClient } from 'viem';
 import { findAbiItem } from 'utils/find-abi-item';
 import { fetchLogsInParallelChunks } from 'utils/fetch-logs-in-parallel';
@@ -28,42 +28,13 @@ type AttemptCastVoteAsDelegateLog = GetLogsReturnType<
   true
 >[number];
 
-type VoteInfo = Pick<CastVoteLog, 'blockNumber' | 'transactionIndex'> &
+type VoteInfo = Pick<
+  CastVoteLog,
+  'blockNumber' | 'transactionIndex' | 'logIndex'
+> &
   CastVoteLog['args'];
 
 type VotesMap = Record<string, VoteInfo>;
-
-const isVoteMoreRecentThan = (
-  newVote: CastVoteLog,
-  existingVote: VoteInfo,
-): boolean => {
-  if (!existingVote) {
-    return true;
-  }
-
-  if (
-    !newVote.blockNumber ||
-    !existingVote.blockNumber ||
-    !newVote.transactionIndex ||
-    !existingVote.transactionIndex
-  ) {
-    return false;
-  }
-
-  if (newVote.blockNumber > existingVote.blockNumber) {
-    return true;
-  }
-
-  if (
-    newVote.blockNumber &&
-    existingVote.blockNumber &&
-    newVote.blockNumber === existingVote.blockNumber
-  ) {
-    return newVote.transactionIndex > existingVote.transactionIndex;
-  }
-
-  return false;
-};
 
 type Args = {
   votingContractAddress: Address;
@@ -71,6 +42,7 @@ type Args = {
   voteId: bigint;
   fromBlock: bigint;
   toBlock: bigint;
+  stateBlock?: bigint;
 };
 
 export const getCastVoteEvents = async ({
@@ -79,6 +51,7 @@ export const getCastVoteEvents = async ({
   voteId,
   fromBlock,
   toBlock,
+  stateBlock,
 }: Args): Promise<VoteEvent[]> => {
   const [castVoteEvents, castVoteAsDelegateEvents] = await Promise.all([
     fetchLogsInParallelChunks<CastVoteLog>({
@@ -105,20 +78,33 @@ export const getCastVoteEvents = async ({
 
   const votesMap: VotesMap = {};
 
+  // Logs come in chain order, so the latest vote of each voter wins
   for (const event of castVoteEvents) {
-    const key = event.args.voter.toLowerCase();
-
-    if (isVoteMoreRecentThan(event, votesMap[key])) {
-      votesMap[key] = {
-        blockNumber: event.blockNumber,
-        transactionIndex: event.transactionIndex ?? 0,
-        voter: event.args.voter,
-        supports: event.args.supports,
-        stake: event.args.stake,
-        voteId: event.args.voteId,
-      };
-    }
+    votesMap[event.args.voter.toLowerCase()] = {
+      blockNumber: event.blockNumber,
+      transactionIndex: event.transactionIndex,
+      logIndex: event.logIndex,
+      ...event.args,
+    };
   }
+
+  // AttemptCastVoteAsDelegate also lists voters the contract skipped,
+  // only the voter state tells whose vote was really cast by a delegate
+  const voters = Object.keys(votesMap) as Address[];
+  const voterStates = await client.readContract({
+    address: votingContractAddress,
+    abi: aragonVotingAbi,
+    functionName: 'getVoterStateMultipleAtVote',
+    args: [voteId, voters],
+    blockNumber: stateBlock,
+  });
+  const delegatedVoters = new Set<string>(
+    voters.filter(
+      (_, i) =>
+        voterStates[i] === VoterState.DelegateYea ||
+        voterStates[i] === VoterState.DelegateNay,
+    ),
+  );
 
   // ${delegateAddress}-${supports} -> VoteEvent
   const delegatedVotesMap: Record<string, VoteEvent | undefined> = {};
@@ -135,11 +121,11 @@ export const getCastVoteEvents = async ({
       }
 
       if (
+        delegatedVoters.has(key) &&
         voteEvent.blockNumber === delegateEvent.blockNumber &&
-        voteEvent.transactionIndex === delegateEvent.transactionIndex
+        voteEvent.transactionIndex === delegateEvent.transactionIndex &&
+        voteEvent.logIndex < delegateEvent.logIndex
       ) {
-        // If there is a vote happening at the same block and transaction index,
-        // we can consider it as a delegated vote.
         nestedVotes.push({
           stake: voteEvent.stake,
           voter: voteEvent.voter,

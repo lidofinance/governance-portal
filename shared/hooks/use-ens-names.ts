@@ -1,6 +1,9 @@
 import { Address } from 'viem';
+import { normalize } from 'viem/ens';
 import { useLidoSDK } from '../../providers/lido-sdk';
 import { useQuery } from '@tanstack/react-query';
+
+const MAX_ENS_NAME_LENGTH = 40;
 
 export const useEnsNames = (addresses: Address[], voteId: number) => {
   const { chainId, rpcProvider } = useLidoSDK();
@@ -16,7 +19,13 @@ export const useEnsNames = (addresses: Address[], voteId: number) => {
         addresses.map(async (address) => {
           try {
             const ensName = await rpcProvider.getEnsName({ address });
-            result[address] = ensName;
+            // `normalize` throws on spaces and other characters ENS forbids
+            result[address] =
+              ensName &&
+              ensName.length <= MAX_ENS_NAME_LENGTH &&
+              normalize(ensName) === ensName
+                ? ensName
+                : null;
           } catch {
             result[address] = null;
           }

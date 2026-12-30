@@ -84,6 +84,10 @@ export const AddressWrap = styled.div`
   align-items: center;
   gap: ${({ theme }) => theme.spaceMap.sm}px;
   cursor: pointer;
+
+  & > :not(span) {
+    flex-shrink: 0;
+  }
 `;
 
 export const ShowMoreBtn = styled(Button).attrs({
@@ -98,6 +102,9 @@ export const ShowMoreBtn = styled(Button).attrs({
   border: 1px solid var(--lido-color-border);
 `;
 
-export const AddressLabel = styled(Text).attrs({ as: 'span' })`
+export const AddressLabel = styled(Text).attrs({ as: 'span' })<{
+  $isEns: boolean;
+}>`
   min-width: 65px;
+  overflow-wrap: ${({ $isEns }) => ($isEns ? 'anywhere' : 'normal')};
 `;

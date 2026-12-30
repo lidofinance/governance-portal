@@ -76,7 +76,7 @@ Per chain, per voting contract address (`VOTING_ADDRESSES`; mainnet has one, Hoo
 5. For a vote being (re)built, fetch:
    - `startVoteEvent`: a single `getLogs` at the snapshot block (`StartVote`, `voteId` indexed).
    - `executeVoteEvent`: a chunked scan, only when `executed`.
-   - `CastVote` and `AttemptCastVoteAsDelegate`: scanned over `[snapshotBlock, snapshotBlock + votePhaseBlocks]`, then reduced into a per-voter list (latest vote wins; delegated votes nested under the delegate). See `processCastVoteEvents`.
+   - `CastVote` and `AttemptCastVoteAsDelegate`: scanned over `[snapshotBlock, snapshotBlock + votePhaseBlocks]`, then reduced into a per-voter list (latest vote wins; delegated votes nested under the delegate, only if `getVoterStateMultipleAtVote` says a delegate cast them). See `processCastVoteEvents`.
    - `description`: resolved from IPFS via the `StartVote` metadata CID.
 6. Write chunks, manifest, and `descriptions.json`.
 7. Update `durations.json`. The script reads the live `voteTime` / `objectionPhaseTime` and compares them with the open-ended last range. On a match it leaves the file alone. On a mismatch it closes that range at the highest closed vote id and appends an open range with the live pair. A vote still open when the DAO changes durations runs under the new pair, so rebuild soon after the change. If that vote closes before the rebuild, the script files it under the old pair. For mainnet votes before 185, a one-off seed took the ranges from archive reads at each vote's snapshot block.
