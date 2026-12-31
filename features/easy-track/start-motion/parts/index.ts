@@ -47,6 +47,7 @@ import * as StartNewLidoLendExitBookActions from './start-new-lido-lend-exit-boo
 import * as StartNewLidoLendRiskStewardActions from './start-new-lido-lend-risk-steward-actions';
 import * as StartNewLidoLendActivateMarket from './start-new-lido-lend-activate-market';
 import * as StartNewLidoLendApplyIrmConfig from './start-new-lido-lend-apply-irm-config';
+import * as StartNewExecuteTreasuryRoleTransactions from './start-new-execute-treasury-role-transactions';
 
 export const formParts = {
   [MotionTypeForms.AllowedRecipientTopUpTrpLdo]:
@@ -256,6 +257,9 @@ export const formParts = {
 
   [MotionTypeForms.LidoLendApplyIrmConfig]:
     StartNewLidoLendApplyIrmConfig.formParts,
+
+  [MotionTypeForms.ExecuteTreasuryRoleTransactions]:
+    StartNewExecuteTreasuryRoleTransactions.formParts,
 } as const;
 
 // Every startable factory in FACTORIES must have a form part here,
