@@ -82,7 +82,7 @@ export const DepositSecurityModule: ChainAddressMap = {
   [CHAINS.Hoodi]: '0x8E63F0aF403ffd3Cbd5dB18b4ee632314ab49B51',
 };
 
-export const DepositSecurityModuleLegacy: ChainAddressMap = {
+export const DepositSecurityModulePre203: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xffa96d84def2ea035c7ab153d8b991128e3d72fd',
 };
 
@@ -154,7 +154,7 @@ export const Burner: ChainAddressMap = {
   [CHAINS.Hoodi]: '0xb2c99cd38a2636a6281a849C8de938B3eF4A7C3D',
 };
 
-export const BurnerLegacy: ChainAddressMap = {
+export const BurnerPre194: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xD15a672319Cf0352560eE76d9e89eAB0889046D3',
 };
 
@@ -213,11 +213,11 @@ export const CSVerifier: ChainAddressMap = {
   [CHAINS.Hoodi]: '0xC96406b0eADdAC5708aFCa04DcCA67BAdC9642Fd',
 };
 
-export const CSVerifierLegacy: ChainAddressMap = {
+export const CSVerifierPre209: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xfce7aB839e55de77730716D05b3553e45ab3A5Ba',
 };
 
-export const CSVerifierOld: ChainAddressMap = {
+export const CSVerifierPre203: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xdC5FE1782B6943f318E05230d688713a560063DC',
 };
 
@@ -525,7 +525,7 @@ export const LidoV3Template: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x34E01ecFebd403370b0879C628f8A5319dDb8507',
 };
 
-export const DualGovernanceLegacy: ChainAddressMap = {
+export const DualGovernancePre191: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xcdF49b058D606AD34c5789FD8c3BF8B3E54bA2db',
   [CHAINS.Hoodi]: '0x4d12b9f6acab54ff6a3a776ba3b8724d9b77845f',
 };
@@ -535,7 +535,7 @@ export const DualGovernanceUpgradeStateVerifier: ChainAddressMap = {
   [CHAINS.Hoodi]: '0x46862627C20b28AE79E25a0E06C5c66D07f8aa43',
 };
 
-export const OracleReportSanityCheckerLegacy: ChainAddressMap = {
+export const OracleReportSanityCheckerPre194: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x6232397ebac4f5772e53285b26c47914e9461e75',
 };
 
@@ -563,7 +563,7 @@ export const CSEjector: ChainAddressMap = {
   [CHAINS.Hoodi]: '0xCAe028378d69D54dc8bF809e6C44CF751F997b80',
 };
 
-export const CSEjectorLegacy: ChainAddressMap = {
+export const CSEjectorPre203: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xc72b58aa02E0e98cF8A4a0E9Dce75e763800802C',
 };
 
@@ -683,7 +683,7 @@ export const ConsolidationGateway: ChainAddressMap = {
   [CHAINS.Hoodi]: '0xC9991Bb865d025364BCbBd99f36e85889Fb68e69',
 };
 
-export const ConsolidationGatewayLegacy: ChainAddressMap = {
+export const ConsolidationGatewayPre209: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x17be979344f2c2cC806229a532D92f8742C10462',
 };
 
@@ -712,11 +712,11 @@ export const CuratedVerifier: ChainAddressMap = {
   [CHAINS.Hoodi]: '0x209190Ebc2Be80367a15d05e626784Eb94d6A880',
 };
 
-export const CuratedVerifierLegacy: ChainAddressMap = {
+export const CuratedVerifierPre209: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x8c9C8c8C91D6de09D256264B33E7C54794feb033',
 };
 
-export const CuratedVerifierOld: ChainAddressMap = {
+export const CuratedVerifierPre207: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xC392F457960f1B13Ebaf1aa6C065479dD507E1E3',
 };
 
@@ -734,7 +734,7 @@ export const ValidatorExitDelayVerifier: ChainAddressMap = {
   [CHAINS.Hoodi]: '0xa5F5A9360275390fF9728262a29384399f38d2f0',
 };
 
-export const ValidatorExitDelayVerifierLegacy: ChainAddressMap = {
+export const ValidatorExitDelayVerifierPre209: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xbDb567672c867DB533119C2dcD4FB9d8b44EC82f',
 };
 
@@ -779,7 +779,7 @@ export const CSM2Verifier: ChainAddressMap = {
   [CHAINS.Hoodi]: '0xFdE0FD9aDa4E898D3b34Dd4EA3433b75f0B6dd30',
 };
 
-export const CSM2VerifierLegacy: ChainAddressMap = {
+export const CSM2VerifierPre209: ChainAddressMap = {
   [CHAINS.Mainnet]: '0x69b4C32a43565e768794D41b4A265F86dE61b861',
 };
 

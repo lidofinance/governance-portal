@@ -43,9 +43,17 @@ export const getAbiKey = (contractName: string): string => {
   return `${camelCase}Abi`;
 };
 
+// XPre209 is the X instance vote 209 replaced; it uses X's ABI unless ABI_EXCEPTIONS lists it
+export const RETIRED_SUFFIX = /Pre\d+$/;
+
 const getLocalAbi = (contractName: string): Abi | null => {
   if (contractName in ABI_EXCEPTIONS) {
     return ABI_EXCEPTIONS[contractName as AbiExceptionContractName];
+  }
+
+  const currentName = contractName.replace(RETIRED_SUFFIX, '');
+  if (currentName !== contractName) {
+    return getLocalAbi(currentName);
   }
 
   const abiKey = getAbiKey(contractName) as keyof typeof abis;
