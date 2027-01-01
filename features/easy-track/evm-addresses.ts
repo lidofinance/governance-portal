@@ -104,6 +104,8 @@ export const EvmAddressesByChain: EvmAddresses = {
       '0x6F5c0A5a824773E8f8285bC5aA59ea0Aab2A6400',
     [MotionType.SocializeBadDebtInVaultHub]:
       '0xaf35A63a4114B7481589fDD9FDB3e35Fd65fAed7',
+    [MotionType.SetLiabilitySharesTargetInVaultHub]:
+      '0x647DeE7bF33e44829e6430F7A08F63b3319694f0',
 
     [MotionType.CuratedExitRequestHashesSubmit]:
       '0x4F716AD3Cc7A3A5cdA2359e5B2c84335c171dCde',

@@ -1397,4 +1397,25 @@ export const predepositGuaranteeAbi = [
     outputs: [],
     stateMutability: 'nonpayable',
   },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_VALIDATORS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_VALIDATORS_PRE_GLOAS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GLOAS_SLOT',
+    outputs: [{ name: '', internalType: 'uint64', type: 'uint64' }],
+    stateMutability: 'view',
+  },
 ] as const;

@@ -986,5 +986,260 @@
   { "type": "error", "name": "ZeroAdminAddress", "inputs": [] },
   { "type": "error", "name": "ZeroModuleAddress", "inputs": [] },
   { "type": "error", "name": "ZeroPauseDuration", "inputs": [] },
-  { "type": "error", "name": "ZeroWithdrawalAddress", "inputs": [] }
+  { "type": "error", "name": "ZeroWithdrawalAddress", "inputs": [] },
+  { "name": "BlockRootNotInRange", "type": "error", "inputs": [] },
+  { "name": "InvalidGloasSlot", "type": "error", "inputs": [] },
+  { "name": "InvalidWithdrawalCredentials", "type": "error", "inputs": [] },
+  { "name": "ZeroWithdrawalCredentials", "type": "error", "inputs": [] },
+  {
+    "name": "GI_BALANCES",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_BALANCES_PRE_GLOAS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_BLOCK_ROOTS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_BLOCK_ROOTS_PRE_GLOAS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_BLOCK_ROOT_IN_SUMMARY",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_HISTORICAL_SUMMARIES",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_HISTORICAL_SUMMARIES_PRE_GLOAS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_VALIDATORS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_VALIDATORS_PRE_GLOAS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GLOAS_SLOT",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint64", "internalType": "Slot" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "WITHDRAWAL_CREDENTIALS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "processBalanceProof",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "data",
+        "type": "tuple",
+        "components": [
+          {
+            "name": "recentBlock",
+            "type": "tuple",
+            "components": [
+              {
+                "name": "header",
+                "type": "tuple",
+                "components": [
+                  { "name": "slot", "type": "uint64", "internalType": "Slot" },
+                  {
+                    "name": "proposerIndex",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  },
+                  {
+                    "name": "parentRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  },
+                  {
+                    "name": "stateRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  },
+                  {
+                    "name": "bodyRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  }
+                ],
+                "internalType": "struct BeaconBlockHeader"
+              },
+              {
+                "name": "rootsTimestamp",
+                "type": "uint64",
+                "internalType": "uint64"
+              }
+            ],
+            "internalType": "struct ICuratedVerifier.RecentHeaderWitness"
+          },
+          {
+            "name": "balanceBlock",
+            "type": "tuple",
+            "components": [
+              {
+                "name": "header",
+                "type": "tuple",
+                "components": [
+                  { "name": "slot", "type": "uint64", "internalType": "Slot" },
+                  {
+                    "name": "proposerIndex",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  },
+                  {
+                    "name": "parentRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  },
+                  {
+                    "name": "stateRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  },
+                  {
+                    "name": "bodyRoot",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  }
+                ],
+                "internalType": "struct BeaconBlockHeader"
+              },
+              {
+                "name": "proof",
+                "type": "bytes32[]",
+                "internalType": "bytes32[]"
+              }
+            ],
+            "internalType": "struct ICuratedVerifier.HistoricalHeaderWitness"
+          },
+          {
+            "name": "validator",
+            "type": "tuple",
+            "components": [
+              { "name": "index", "type": "uint64", "internalType": "uint64" },
+              {
+                "name": "nodeOperatorId",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "keyIndex",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "object",
+                "type": "tuple",
+                "components": [
+                  {
+                    "name": "pubkey",
+                    "type": "bytes",
+                    "internalType": "bytes"
+                  },
+                  {
+                    "name": "withdrawalCredentials",
+                    "type": "bytes32",
+                    "internalType": "bytes32"
+                  },
+                  {
+                    "name": "effectiveBalance",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  },
+                  { "name": "slashed", "type": "bool", "internalType": "bool" },
+                  {
+                    "name": "activationEligibilityEpoch",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  },
+                  {
+                    "name": "activationEpoch",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  },
+                  {
+                    "name": "exitEpoch",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  },
+                  {
+                    "name": "withdrawableEpoch",
+                    "type": "uint64",
+                    "internalType": "uint64"
+                  }
+                ],
+                "internalType": "struct Validator"
+              },
+              {
+                "name": "proof",
+                "type": "bytes32[]",
+                "internalType": "bytes32[]"
+              }
+            ],
+            "internalType": "struct ICuratedVerifier.ValidatorWitness"
+          },
+          {
+            "name": "balance",
+            "type": "tuple",
+            "components": [
+              { "name": "node", "type": "bytes32", "internalType": "bytes32" },
+              {
+                "name": "proof",
+                "type": "bytes32[]",
+                "internalType": "bytes32[]"
+              }
+            ],
+            "internalType": "struct ICuratedVerifier.BalanceWitness"
+          }
+        ],
+        "internalType": "struct ICuratedVerifier.ProcessBalanceProofInput"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  }
 ]

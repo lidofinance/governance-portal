@@ -2,15 +2,16 @@
 import * as ADDR from 'shared/blockchain/contract-addresses';
 import * as abis from 'abi/generated';
 import { ABI_EXCEPTIONS } from 'constants/abi-exceptions';
-import { getAbiKey } from 'shared/blockchain/utils/abi';
+import { getAbiKey, RETIRED_SUFFIX } from 'shared/blockchain/utils/abi';
 
 // Contracts registered in contract-addresses.ts but missing an ABI
 for (const name of Object.keys(ADDR)) {
-  if (name in ABI_EXCEPTIONS) {
+  const currentName = name.replace(RETIRED_SUFFIX, '');
+  if (name in ABI_EXCEPTIONS || currentName in ABI_EXCEPTIONS) {
     continue;
   }
 
-  const key = getAbiKey(name);
+  const key = getAbiKey(currentName);
   if (
     (!(key in abis) || !Array.isArray((abis as any)[key])) &&
     !/committee|multisig/i.test(name) // no need to check committees or multisigs since we store their addresses only for potential voting script references
@@ -31,8 +32,11 @@ for (const [name, exceptionAbi] of Object.entries(ABI_EXCEPTIONS)) {
     continue;
   }
 
-  const autoKey = getAbiKey(name);
-  const autoAbi = (abis as any)[autoKey];
+  const currentName = name.replace(RETIRED_SUFFIX, '');
+  const autoKey = getAbiKey(currentName);
+  const autoAbi =
+    (currentName !== name && (ABI_EXCEPTIONS as any)[currentName]) ||
+    (abis as any)[autoKey];
   if (autoAbi && autoAbi === exceptionAbi) {
     console.log(
       `REDUNDANT: ${name} → ${autoKey} auto-resolves to the same ABI; exception can be removed`,

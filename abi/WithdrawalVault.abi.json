@@ -1,16 +1,8 @@
 [
   {
     "inputs": [
-      {
-        "internalType": "address",
-        "name": "voting",
-        "type": "address"
-      },
-      {
-        "internalType": "address",
-        "name": "impl",
-        "type": "address"
-      }
+      { "internalType": "address", "name": "voting", "type": "address" },
+      { "internalType": "address", "name": "impl", "type": "address" }
     ],
     "stateMutability": "nonpayable",
     "type": "constructor"
@@ -47,30 +39,17 @@
     "name": "Upgraded",
     "type": "event"
   },
-  {
-    "stateMutability": "payable",
-    "type": "fallback"
-  },
+  { "stateMutability": "payable", "type": "fallback" },
   {
     "inputs": [],
     "name": "implementation",
-    "outputs": [
-      {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
+    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [
-      {
-        "internalType": "address",
-        "name": "newAdmin",
-        "type": "address"
-      }
+      { "internalType": "address", "name": "newAdmin", "type": "address" }
     ],
     "name": "proxy_changeAdmin",
     "outputs": [],
@@ -80,26 +59,14 @@
   {
     "inputs": [],
     "name": "proxy_getAdmin",
-    "outputs": [
-      {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
+    "outputs": [{ "internalType": "address", "name": "", "type": "address" }],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "proxy_getIsOssified",
-    "outputs": [
-      {
-        "internalType": "bool",
-        "name": "",
-        "type": "bool"
-      }
-    ],
+    "outputs": [{ "internalType": "bool", "name": "", "type": "bool" }],
     "stateMutability": "view",
     "type": "function"
   },
@@ -110,21 +77,14 @@
         "name": "newImplementation",
         "type": "address"
       },
-      {
-        "internalType": "bytes",
-        "name": "setupCalldata",
-        "type": "bytes"
-      }
+      { "internalType": "bytes", "name": "setupCalldata", "type": "bytes" }
     ],
     "name": "proxy_upgradeTo",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
   },
-  {
-    "stateMutability": "payable",
-    "type": "receive"
-  },
+  { "stateMutability": "payable", "type": "receive" },
   {
     "inputs": [
       { "internalType": "address", "name": "_lido", "type": "address" },
@@ -378,5 +338,197 @@
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
+  },
+  {
+    "name": "InvalidPQDataLength",
+    "type": "error",
+    "inputs": [{ "name": "pqData", "type": "bytes", "internalType": "bytes" }]
+  },
+  {
+    "name": "InvalidPQSignatureLength",
+    "type": "error",
+    "inputs": [
+      { "name": "signature", "type": "bytes", "internalType": "bytes" }
+    ]
+  },
+  {
+    "name": "InvalidPublicKeyLength",
+    "type": "error",
+    "inputs": [{ "name": "pubkey", "type": "bytes", "internalType": "bytes" }]
+  },
+  {
+    "name": "InvalidSweepThreshold",
+    "type": "error",
+    "inputs": [
+      { "name": "sweepThreshold", "type": "uint16", "internalType": "uint16" }
+    ]
+  },
+  { "name": "NotConsolidationGateway", "type": "error", "inputs": [] },
+  { "name": "NotPQRegistrationRequestSetter", "type": "error", "inputs": [] },
+  { "name": "NotPQRequestGateway", "type": "error", "inputs": [] },
+  { "name": "PQRegistrationRequestAlreadySet", "type": "error", "inputs": [] },
+  { "name": "PQRegistrationRequestNotSet", "type": "error", "inputs": [] },
+  {
+    "name": "SourceEqualsTarget",
+    "type": "error",
+    "inputs": [{ "name": "pubkey", "type": "bytes", "internalType": "bytes" }]
+  },
+  {
+    "name": "ConsolidationRequestAdded",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "request",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "PQConsolidationRequestAdded",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "request",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "PQRegistrationRequestAdded",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "request",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "PQRegistrationRequestSet",
+    "type": "event",
+    "inputs": [
+      {
+        "name": "pqRegistrationRequest",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "CONSOLIDATION_GATEWAY",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "CONSOLIDATION_REQUEST",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "PQ_REGISTRATION_REQUEST_SETTER",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "PQ_REQUEST_GATEWAY",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "addConsolidationRequests",
+    "type": "function",
+    "inputs": [
+      { "name": "sourcePubkeys", "type": "bytes[]", "internalType": "bytes[]" },
+      { "name": "targetPubkeys", "type": "bytes[]", "internalType": "bytes[]" }
+    ],
+    "outputs": [],
+    "stateMutability": "payable"
+  },
+  {
+    "name": "addPQConsolidationRequests",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "sourceBLSPubkeys",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      },
+      {
+        "name": "targetBLSPubkeys",
+        "type": "bytes[]",
+        "internalType": "bytes[]"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "addPQRegistrationRequests",
+    "type": "function",
+    "inputs": [
+      { "name": "blsPubkeys", "type": "bytes[]", "internalType": "bytes[]" },
+      { "name": "pqData", "type": "bytes[]", "internalType": "bytes[]" },
+      {
+        "name": "sweepThresholds",
+        "type": "uint16[]",
+        "internalType": "uint16[]"
+      },
+      { "name": "signatures", "type": "bytes[]", "internalType": "bytes[]" }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "finalizeUpgrade_v4",
+    "type": "function",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "name": "getConsolidationRequestFee",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "getPQRegistrationRequest",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "setPQRegistrationRequest",
+    "type": "function",
+    "inputs": [
+      {
+        "name": "pqRegistrationRequest",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   }
 ]

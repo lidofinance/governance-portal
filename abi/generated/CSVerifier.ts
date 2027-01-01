@@ -566,4 +566,863 @@ export const csVerifierAbi = [
     outputs: [{ name: '', internalType: 'bool', type: 'bool' }],
     stateMutability: 'view',
   },
+  { type: 'error', inputs: [], name: 'BlockRootNotInRange' },
+  { type: 'error', inputs: [], name: 'InvalidGloasSlot' },
+  { type: 'error', inputs: [], name: 'InvalidMinWithdrawalRatio' },
+  { type: 'error', inputs: [], name: 'InvalidPublicKey' },
+  { type: 'error', inputs: [], name: 'InvalidValidatorIndex' },
+  { type: 'error', inputs: [], name: 'InvalidWithdrawalCredentials' },
+  { type: 'error', inputs: [], name: 'ValidatorIsNotSlashed' },
+  { type: 'error', inputs: [], name: 'ValidatorIsNotWithdrawable' },
+  { type: 'error', inputs: [], name: 'ValidatorIsSlashed' },
+  { type: 'error', inputs: [], name: 'ValidatorIsWithdrawable' },
+  { type: 'error', inputs: [], name: 'ZeroWithdrawalCredentials' },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_BALANCES',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_BALANCES_PRE_GLOAS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_BLOCK_ROOTS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_BLOCK_ROOTS_PRE_GLOAS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_BLOCK_ROOT_IN_SUMMARY',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_HISTORICAL_SUMMARIES',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_HISTORICAL_SUMMARIES_PRE_GLOAS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_VALIDATORS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_VALIDATORS_PRE_GLOAS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_WITHDRAWALS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GI_WITHDRAWALS_PRE_GLOAS',
+    outputs: [{ name: '', internalType: 'GIndex', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'GLOAS_SLOT',
+    outputs: [{ name: '', internalType: 'Slot', type: 'uint64' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'MIN_WITHDRAWAL_RATIO',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'WITHDRAWAL_CREDENTIALS',
+    outputs: [{ name: '', internalType: 'bytes32', type: 'bytes32' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [{ name: 'role', internalType: 'bytes32', type: 'bytes32' }],
+    name: 'getRoleMembers',
+    outputs: [{ name: '', internalType: 'address[]', type: 'address[]' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: 'data',
+        internalType: 'struct IVerifier.ProcessBalanceProofInput',
+        type: 'tuple',
+        components: [
+          {
+            name: 'recentBlock',
+            internalType: 'struct IVerifier.RecentHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              {
+                name: 'rootsTimestamp',
+                internalType: 'uint64',
+                type: 'uint64',
+              },
+            ],
+          },
+          {
+            name: 'balanceBlock',
+            internalType: 'struct IVerifier.HistoricalHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'validator',
+            internalType: 'struct IVerifier.ValidatorWitness',
+            type: 'tuple',
+            components: [
+              { name: 'index', internalType: 'uint64', type: 'uint64' },
+              {
+                name: 'nodeOperatorId',
+                internalType: 'uint32',
+                type: 'uint32',
+              },
+              { name: 'keyIndex', internalType: 'uint32', type: 'uint32' },
+              {
+                name: 'object',
+                internalType: 'struct Validator',
+                type: 'tuple',
+                components: [
+                  { name: 'pubkey', internalType: 'bytes', type: 'bytes' },
+                  {
+                    name: 'withdrawalCredentials',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'effectiveBalance',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'slashed', internalType: 'bool', type: 'bool' },
+                  {
+                    name: 'activationEligibilityEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'activationEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'exitEpoch', internalType: 'uint64', type: 'uint64' },
+                  {
+                    name: 'withdrawableEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'balance',
+            internalType: 'struct IVerifier.BalanceWitness',
+            type: 'tuple',
+            components: [
+              { name: 'node', internalType: 'bytes32', type: 'bytes32' },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+        ],
+      },
+    ],
+    name: 'processBalanceProof',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: 'data',
+        internalType: 'struct IVerifier.ProcessHistoricalBalanceProofInput',
+        type: 'tuple',
+        components: [
+          {
+            name: 'recentBlock',
+            internalType: 'struct IVerifier.RecentHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              {
+                name: 'rootsTimestamp',
+                internalType: 'uint64',
+                type: 'uint64',
+              },
+            ],
+          },
+          {
+            name: 'historicalBlock',
+            internalType: 'struct IVerifier.HistoricalHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'validator',
+            internalType: 'struct IVerifier.ValidatorWitness',
+            type: 'tuple',
+            components: [
+              { name: 'index', internalType: 'uint64', type: 'uint64' },
+              {
+                name: 'nodeOperatorId',
+                internalType: 'uint32',
+                type: 'uint32',
+              },
+              { name: 'keyIndex', internalType: 'uint32', type: 'uint32' },
+              {
+                name: 'object',
+                internalType: 'struct Validator',
+                type: 'tuple',
+                components: [
+                  { name: 'pubkey', internalType: 'bytes', type: 'bytes' },
+                  {
+                    name: 'withdrawalCredentials',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'effectiveBalance',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'slashed', internalType: 'bool', type: 'bool' },
+                  {
+                    name: 'activationEligibilityEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'activationEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'exitEpoch', internalType: 'uint64', type: 'uint64' },
+                  {
+                    name: 'withdrawableEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'balance',
+            internalType: 'struct IVerifier.BalanceWitness',
+            type: 'tuple',
+            components: [
+              { name: 'node', internalType: 'bytes32', type: 'bytes32' },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+        ],
+      },
+    ],
+    name: 'processHistoricalBalanceProof',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: 'data',
+        internalType: 'struct IVerifier.ProcessWithdrawalInput',
+        type: 'tuple',
+        components: [
+          {
+            name: 'withdrawal',
+            internalType: 'struct IVerifier.WithdrawalWitness',
+            type: 'tuple',
+            components: [
+              { name: 'offset', internalType: 'uint8', type: 'uint8' },
+              {
+                name: 'object',
+                internalType: 'struct Withdrawal',
+                type: 'tuple',
+                components: [
+                  { name: 'index', internalType: 'uint64', type: 'uint64' },
+                  {
+                    name: 'validatorIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'withdrawalAddress',
+                    internalType: 'address',
+                    type: 'address',
+                  },
+                  { name: 'amount', internalType: 'uint64', type: 'uint64' },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'validator',
+            internalType: 'struct IVerifier.ValidatorWitness',
+            type: 'tuple',
+            components: [
+              { name: 'index', internalType: 'uint64', type: 'uint64' },
+              {
+                name: 'nodeOperatorId',
+                internalType: 'uint32',
+                type: 'uint32',
+              },
+              { name: 'keyIndex', internalType: 'uint32', type: 'uint32' },
+              {
+                name: 'object',
+                internalType: 'struct Validator',
+                type: 'tuple',
+                components: [
+                  { name: 'pubkey', internalType: 'bytes', type: 'bytes' },
+                  {
+                    name: 'withdrawalCredentials',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'effectiveBalance',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'slashed', internalType: 'bool', type: 'bool' },
+                  {
+                    name: 'activationEligibilityEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'activationEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'exitEpoch', internalType: 'uint64', type: 'uint64' },
+                  {
+                    name: 'withdrawableEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'recentBlock',
+            internalType: 'struct IVerifier.RecentHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              {
+                name: 'rootsTimestamp',
+                internalType: 'uint64',
+                type: 'uint64',
+              },
+            ],
+          },
+          {
+            name: 'withdrawalBlock',
+            internalType: 'struct IVerifier.HistoricalHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+        ],
+      },
+    ],
+    name: 'processHistoricalWithdrawalProof',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: 'data',
+        internalType: 'struct IVerifier.ProcessSlashedInput',
+        type: 'tuple',
+        components: [
+          {
+            name: 'validator',
+            internalType: 'struct IVerifier.ValidatorWitness',
+            type: 'tuple',
+            components: [
+              { name: 'index', internalType: 'uint64', type: 'uint64' },
+              {
+                name: 'nodeOperatorId',
+                internalType: 'uint32',
+                type: 'uint32',
+              },
+              { name: 'keyIndex', internalType: 'uint32', type: 'uint32' },
+              {
+                name: 'object',
+                internalType: 'struct Validator',
+                type: 'tuple',
+                components: [
+                  { name: 'pubkey', internalType: 'bytes', type: 'bytes' },
+                  {
+                    name: 'withdrawalCredentials',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'effectiveBalance',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'slashed', internalType: 'bool', type: 'bool' },
+                  {
+                    name: 'activationEligibilityEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'activationEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'exitEpoch', internalType: 'uint64', type: 'uint64' },
+                  {
+                    name: 'withdrawableEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'recentBlock',
+            internalType: 'struct IVerifier.RecentHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              {
+                name: 'rootsTimestamp',
+                internalType: 'uint64',
+                type: 'uint64',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    name: 'processSlashedProof',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: 'data',
+        internalType: 'struct IVerifier.ProcessWithdrawalInput',
+        type: 'tuple',
+        components: [
+          {
+            name: 'withdrawal',
+            internalType: 'struct IVerifier.WithdrawalWitness',
+            type: 'tuple',
+            components: [
+              { name: 'offset', internalType: 'uint8', type: 'uint8' },
+              {
+                name: 'object',
+                internalType: 'struct Withdrawal',
+                type: 'tuple',
+                components: [
+                  { name: 'index', internalType: 'uint64', type: 'uint64' },
+                  {
+                    name: 'validatorIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'withdrawalAddress',
+                    internalType: 'address',
+                    type: 'address',
+                  },
+                  { name: 'amount', internalType: 'uint64', type: 'uint64' },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'validator',
+            internalType: 'struct IVerifier.ValidatorWitness',
+            type: 'tuple',
+            components: [
+              { name: 'index', internalType: 'uint64', type: 'uint64' },
+              {
+                name: 'nodeOperatorId',
+                internalType: 'uint32',
+                type: 'uint32',
+              },
+              { name: 'keyIndex', internalType: 'uint32', type: 'uint32' },
+              {
+                name: 'object',
+                internalType: 'struct Validator',
+                type: 'tuple',
+                components: [
+                  { name: 'pubkey', internalType: 'bytes', type: 'bytes' },
+                  {
+                    name: 'withdrawalCredentials',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'effectiveBalance',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'slashed', internalType: 'bool', type: 'bool' },
+                  {
+                    name: 'activationEligibilityEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'activationEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  { name: 'exitEpoch', internalType: 'uint64', type: 'uint64' },
+                  {
+                    name: 'withdrawableEpoch',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+          {
+            name: 'recentBlock',
+            internalType: 'struct IVerifier.RecentHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              {
+                name: 'rootsTimestamp',
+                internalType: 'uint64',
+                type: 'uint64',
+              },
+            ],
+          },
+          {
+            name: 'withdrawalBlock',
+            internalType: 'struct IVerifier.HistoricalHeaderWitness',
+            type: 'tuple',
+            components: [
+              {
+                name: 'header',
+                internalType: 'struct BeaconBlockHeader',
+                type: 'tuple',
+                components: [
+                  { name: 'slot', internalType: 'Slot', type: 'uint64' },
+                  {
+                    name: 'proposerIndex',
+                    internalType: 'uint64',
+                    type: 'uint64',
+                  },
+                  {
+                    name: 'parentRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'stateRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                  {
+                    name: 'bodyRoot',
+                    internalType: 'bytes32',
+                    type: 'bytes32',
+                  },
+                ],
+              },
+              { name: 'proof', internalType: 'bytes32[]', type: 'bytes32[]' },
+            ],
+          },
+        ],
+      },
+    ],
+    name: 'processWithdrawalProof',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
 ] as const;
