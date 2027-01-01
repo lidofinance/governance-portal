@@ -139,6 +139,12 @@ export const LIDO_ROLES: Partial<Record<string, string>> = {
     'vaults.VaultHub.ValidatorExitRole',
   [keccakRole('vaults.VaultHub.BadDebtMasterRole')]:
     'vaults.VaultHub.BadDebtMasterRole',
+  [keccakRole('vaults.VaultHub.RedemptionMasterRole')]:
+    'vaults.VaultHub.RedemptionMasterRole',
+  [keccakRole('vaults.VaultHub.VaultMasterRole')]:
+    'vaults.VaultHub.VaultMasterRole',
+  [keccakRole('PausableUntilWithRoles.PauseRole')]:
+    'PausableUntilWithRoles.PauseRole',
   [keccakRole('PausableUntilWithRoles.ResumeRole')]:
     'PausableUntilWithRoles.ResumeRole',
   [keccakRole('ENABLE_TOP_UP_ALLOCATION_ROLE')]:
@@ -146,6 +152,9 @@ export const LIDO_ROLES: Partial<Record<string, string>> = {
   [keccakRole('PUBLISH_ROLE')]: 'PUBLISH ROLE',
   [keccakRole('EXIT_REQUEST_LIMIT_MANAGER_ROLE')]:
     'EXIT REQUEST LIMIT MANAGER ROLE',
+  [keccakRole('CONSOLIDATION_LIMIT_MANAGER_ROLE')]:
+    'CONSOLIDATION LIMIT MANAGER ROLE',
+  [keccakRole('ALLOW_PAIR_ROLE')]: 'ALLOW PAIR ROLE',
   [keccakRole('REPORT_REGULAR_WITHDRAWN_VALIDATORS_ROLE')]:
     'REPORT REGULAR WITHDRAWN VALIDATORS ROLE',
 };

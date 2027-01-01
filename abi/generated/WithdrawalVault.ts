@@ -310,4 +310,167 @@ export const withdrawalVaultAbi = [
     outputs: [],
     stateMutability: 'nonpayable',
   },
+  {
+    type: 'error',
+    inputs: [{ name: 'pqData', internalType: 'bytes', type: 'bytes' }],
+    name: 'InvalidPQDataLength',
+  },
+  {
+    type: 'error',
+    inputs: [{ name: 'signature', internalType: 'bytes', type: 'bytes' }],
+    name: 'InvalidPQSignatureLength',
+  },
+  {
+    type: 'error',
+    inputs: [{ name: 'pubkey', internalType: 'bytes', type: 'bytes' }],
+    name: 'InvalidPublicKeyLength',
+  },
+  {
+    type: 'error',
+    inputs: [
+      { name: 'sweepThreshold', internalType: 'uint16', type: 'uint16' },
+    ],
+    name: 'InvalidSweepThreshold',
+  },
+  { type: 'error', inputs: [], name: 'NotConsolidationGateway' },
+  { type: 'error', inputs: [], name: 'NotPQRegistrationRequestSetter' },
+  { type: 'error', inputs: [], name: 'NotPQRequestGateway' },
+  { type: 'error', inputs: [], name: 'PQRegistrationRequestAlreadySet' },
+  { type: 'error', inputs: [], name: 'PQRegistrationRequestNotSet' },
+  {
+    type: 'error',
+    inputs: [{ name: 'pubkey', internalType: 'bytes', type: 'bytes' }],
+    name: 'SourceEqualsTarget',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      { name: 'request', internalType: 'bytes', type: 'bytes', indexed: false },
+    ],
+    name: 'ConsolidationRequestAdded',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      { name: 'request', internalType: 'bytes', type: 'bytes', indexed: false },
+    ],
+    name: 'PQConsolidationRequestAdded',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      { name: 'request', internalType: 'bytes', type: 'bytes', indexed: false },
+    ],
+    name: 'PQRegistrationRequestAdded',
+  },
+  {
+    type: 'event',
+    anonymous: false,
+    inputs: [
+      {
+        name: 'pqRegistrationRequest',
+        internalType: 'address',
+        type: 'address',
+        indexed: false,
+      },
+    ],
+    name: 'PQRegistrationRequestSet',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'CONSOLIDATION_GATEWAY',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'CONSOLIDATION_REQUEST',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'PQ_REGISTRATION_REQUEST_SETTER',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'PQ_REQUEST_GATEWAY',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'sourcePubkeys', internalType: 'bytes[]', type: 'bytes[]' },
+      { name: 'targetPubkeys', internalType: 'bytes[]', type: 'bytes[]' },
+    ],
+    name: 'addConsolidationRequests',
+    outputs: [],
+    stateMutability: 'payable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'sourceBLSPubkeys', internalType: 'bytes[]', type: 'bytes[]' },
+      { name: 'targetBLSPubkeys', internalType: 'bytes[]', type: 'bytes[]' },
+    ],
+    name: 'addPQConsolidationRequests',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [
+      { name: 'blsPubkeys', internalType: 'bytes[]', type: 'bytes[]' },
+      { name: 'pqData', internalType: 'bytes[]', type: 'bytes[]' },
+      { name: 'sweepThresholds', internalType: 'uint16[]', type: 'uint16[]' },
+      { name: 'signatures', internalType: 'bytes[]', type: 'bytes[]' },
+    ],
+    name: 'addPQRegistrationRequests',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'finalizeUpgrade_v4',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'getConsolidationRequestFee',
+    outputs: [{ name: '', internalType: 'uint256', type: 'uint256' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [],
+    name: 'getPQRegistrationRequest',
+    outputs: [{ name: '', internalType: 'address', type: 'address' }],
+    stateMutability: 'view',
+  },
+  {
+    type: 'function',
+    inputs: [
+      {
+        name: 'pqRegistrationRequest',
+        internalType: 'address',
+        type: 'address',
+      },
+    ],
+    name: 'setPQRegistrationRequest',
+    outputs: [],
+    stateMutability: 'nonpayable',
+  },
 ] as const;

@@ -2,18 +2,14 @@
   {
     "inputs": [
       { "internalType": "address", "name": "_lidoLocator", "type": "address" },
+      { "internalType": "uint64", "name": "_gloasSlot", "type": "uint64" },
       {
-        "internalType": "GIndex",
-        "name": "_gIFirstValidatorPrev",
-        "type": "bytes32"
+        "internalType": "uint256",
+        "name": "_slotsPerEpoch",
+        "type": "uint256"
       },
-      {
-        "internalType": "GIndex",
-        "name": "_gIFirstValidatorCurr",
-        "type": "bytes32"
-      },
-      { "internalType": "uint64", "name": "_pivotSlot", "type": "uint64" },
-      { "internalType": "uint256", "name": "_slotsPerEpoch", "type": "uint256" }
+      { "internalType": "uint32", "name": "_secondsPerSlot", "type": "uint32" },
+      { "internalType": "uint64", "name": "_genesisTime", "type": "uint64" }
     ],
     "stateMutability": "nonpayable",
     "type": "constructor"
@@ -32,6 +28,7 @@
   { "inputs": [], "name": "InvalidPubkeyLength", "type": "error" },
   { "inputs": [], "name": "InvalidSlot", "type": "error" },
   { "inputs": [], "name": "InvalidValidatorIndicesSortOrder", "type": "error" },
+  { "inputs": [], "name": "MaxRootAgeBelowSlotDuration", "type": "error" },
   { "inputs": [], "name": "MaxValidatorsPerTopUpExceeded", "type": "error" },
   { "inputs": [], "name": "MinBlockDistanceNotMet", "type": "error" },
   { "inputs": [], "name": "MinTopUpExceedsTarget", "type": "error" },
@@ -245,22 +242,36 @@
   },
   {
     "inputs": [],
-    "name": "GI_FIRST_VALIDATOR_CURR",
-    "outputs": [{ "internalType": "GIndex", "name": "", "type": "bytes32" }],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "GI_FIRST_VALIDATOR_PREV",
-    "outputs": [{ "internalType": "GIndex", "name": "", "type": "bytes32" }],
+    "name": "GENESIS_TIME",
+    "outputs": [{ "internalType": "uint64", "name": "", "type": "uint64" }],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
     "name": "GI_STATE_ROOT",
-    "outputs": [{ "internalType": "GIndex", "name": "", "type": "bytes32" }],
+    "outputs": [{ "internalType": "GIndex", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "GI_VALIDATORS",
+    "outputs": [{ "internalType": "GIndex", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "GI_VALIDATORS_PRE_GLOAS",
+    "outputs": [{ "internalType": "GIndex", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "GLOAS_SLOT",
+    "outputs": [{ "internalType": "uint64", "name": "", "type": "uint64" }],
     "stateMutability": "view",
     "type": "function"
   },
@@ -287,15 +298,15 @@
   },
   {
     "inputs": [],
-    "name": "PIVOT_SLOT",
-    "outputs": [{ "internalType": "uint64", "name": "", "type": "uint64" }],
+    "name": "RESUME_ROLE",
+    "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
     "stateMutability": "view",
     "type": "function"
   },
   {
     "inputs": [],
-    "name": "RESUME_ROLE",
-    "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
+    "name": "SECONDS_PER_SLOT",
+    "outputs": [{ "internalType": "uint32", "name": "", "type": "uint32" }],
     "stateMutability": "view",
     "type": "function"
   },
