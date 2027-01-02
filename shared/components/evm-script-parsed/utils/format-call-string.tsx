@@ -1,9 +1,16 @@
 import { CHAINS } from '@lidofinance/lido-ethereum-sdk';
 import { useLidoSDK } from 'providers/lido-sdk';
 import React, { useMemo } from 'react';
-import { AbiFunction, formatEther, Hex, toFunctionSelector } from 'viem';
+import {
+  AbiFunction,
+  Address,
+  formatEther,
+  Hex,
+  toFunctionSelector,
+} from 'viem';
 import { getContractName } from 'utils/get-contract-name';
 import { getLocalContractAbi } from 'shared/blockchain/utils/abi';
+import { COMMITTEES } from 'constants/committees';
 import { DEFAULT_ADMIN_ROLE, LIDO_ROLES } from 'constants/roles';
 import { Link, Text } from '@lidofinance/lido-ui';
 import { getEtherscanAddressLink } from 'utils/etherscan';
@@ -51,7 +58,8 @@ const formatArg = (
   }
   if (typeof arg === 'string') {
     if (arg.startsWith('0x') && arg.length === 42) {
-      const contractName = getContractName(chainId, arg);
+      const contractName =
+        getContractName(chainId, arg) ?? COMMITTEES[chainId]?.[arg as Address];
       return contractName ? `[${contractName}] ${arg}` : arg;
     }
     if (arg === DEFAULT_ADMIN_ROLE) {
