@@ -412,5 +412,74 @@
       "scheduledAt": 1795700903,
       "status": 3
     }
+  },
+  "17": {
+    "proposalSubmittedEvent": {
+      "eventName": "ProposalSubmitted",
+      "args": {
+        "proposerAccount": "0x2e59A20f205bB85a89C53f1936454680651E618e",
+        "proposalId": "17",
+        "metadata": "Decouple Optimism stETH rate updates from oracle reports, lower BNB Chain a.DI bridge confirmations threshold from 3/4 to 2/4, raise Accounting Oracle consolidation sanity limit from 93,375 to 148,275 ETH per day, and recover 8.840630263520461915 WETH to the LOL Committee multisig on Ethereum"
+      },
+      "blockNumber": "26679165",
+      "blockTimestamp": "1797860999",
+      "blockHash": "0x45ec1d6d849304176c96794db2e08a5fb1bc52fc95444ca58aaf77957471daf7",
+      "transactionHash": "0x84b3d1b841d04ceba816183489ec2352de01978ffccb0b50242f1029ac86839e",
+      "transactionIndex": 169,
+      "logIndex": 1698,
+      "address": "0xc1db28b3301331277e307fdcff8de28242a4486e",
+      "topics": [
+        "0x232ce03ddb9384ef5aeb6333cad16b1c7e68e1977e0e6e5a3666e934569a15fc",
+        "0x0000000000000000000000002e59a20f205bb85a89c53f1936454680651e618e",
+        "0x0000000000000000000000000000000000000000000000000000000000000011"
+      ],
+      "data": "0x000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000001254465636f75706c65204f7074696d69736d207374455448207261746520757064617465732066726f6d206f7261636c65207265706f7274732c206c6f77657220424e4220436861696e20612e44492062726964676520636f6e6669726d6174696f6e73207468726573686f6c642066726f6d20332f3420746f20322f342c207261697365204163636f756e74696e67204f7261636c6520636f6e736f6c69646174696f6e2073616e697479206c696d69742066726f6d2039332c33373520746f203134382c3237352045544820706572206461792c20616e64207265636f76657220382e383430363330323633353230343631393135205745544820746f20746865204c4f4c20436f6d6d6974746565206d756c7469736967206f6e20457468657265756d000000000000000000000000000000000000000000000000000000",
+      "removed": false
+    },
+    "proposalScheduledEvent": {
+      "eventName": "ProposalScheduled",
+      "args": {
+        "id": "17"
+      },
+      "blockNumber": "26701020",
+      "blockTimestamp": "1798124795",
+      "blockHash": "0x8b467efa41e95b36a95eb5b25c18dad2ad1ef1ddac8862409e12aa8d482377c5",
+      "transactionHash": "0x64ef0b96471fc0a9ec81308309cfee2987db80c62dbabdbb93331f443de5ac54",
+      "transactionIndex": 43,
+      "logIndex": 36,
+      "address": "0xce0425301c85c5ea2a0873a2dee44d78e02d2316",
+      "topics": [
+        "0x8b9c2cfee0d20895490bae51f33d88197032bb221b15e360155508136257569a",
+        "0x0000000000000000000000000000000000000000000000000000000000000011"
+      ],
+      "data": "0x",
+      "removed": false
+    },
+    "proposalExecutedEvent": {
+      "eventName": "ProposalExecuted",
+      "args": {
+        "id": "17"
+      },
+      "blockNumber": "26708158",
+      "blockTimestamp": 1798211195,
+      "blockHash": "0x68c9e54fae1cfd2cf9a86f0514e2b4a4c4c9eaf5c52fd1a0188a9db713e1dcca",
+      "transactionHash": "0x3c8169c511c98cec06274de3b9b663614d56b3b4c444e6401fbe194f6b95f8c6",
+      "transactionIndex": 0,
+      "logIndex": 31,
+      "address": "0xce0425301c85c5ea2a0873a2dee44d78e02d2316",
+      "topics": [
+        "0x712ae1383f79ac853f8d882153778e0260ef8f03b504e2866e0593e04d2b291f",
+        "0x0000000000000000000000000000000000000000000000000000000000000011"
+      ],
+      "data": "0x",
+      "removed": false
+    },
+    "details": {
+      "id": "17",
+      "executor": "0x23E0B465633FF5178808F4A75186E2F2F9537021",
+      "submittedAt": 1797860999,
+      "scheduledAt": 1798124795,
+      "status": 3
+    }
   }
 }

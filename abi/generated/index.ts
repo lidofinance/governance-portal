@@ -166,5 +166,7 @@ export * from './VoteLabels';
 export * from './VotingRepo';
 export * from './WithdrawalQueueERC721';
 export * from './WithdrawalVault';
+export * from './Wrapgate';
+export * from './WrapgateFactory';
 export * from './WstETH';
 export * from './ZkSyncL1ERC20Bridge';

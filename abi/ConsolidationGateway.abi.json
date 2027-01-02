@@ -2,16 +2,8 @@
   {
     "type": "constructor",
     "inputs": [
-      {
-        "name": "admin",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "lidoLocator",
-        "type": "address",
-        "internalType": "address"
-      },
+      { "name": "admin", "type": "address", "internalType": "address" },
+      { "name": "lidoLocator", "type": "address", "internalType": "address" },
       {
         "name": "maxConsolidationRequestsLimit",
         "type": "uint256",
@@ -37,174 +29,64 @@
         "type": "bytes32",
         "internalType": "GIndex"
       },
-      {
-        "name": "_pivotSlot",
-        "type": "uint64",
-        "internalType": "uint64"
-      }
+      { "name": "_pivotSlot", "type": "uint64", "internalType": "uint64" }
     ],
     "stateMutability": "nonpayable"
   },
-  {
-    "name": "AccessControlBadConfirmation",
-    "type": "error",
-    "inputs": []
-  },
+  { "name": "AccessControlBadConfirmation", "type": "error", "inputs": [] },
   {
     "name": "AccessControlUnauthorizedAccount",
     "type": "error",
     "inputs": [
-      {
-        "name": "account",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "neededRole",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
+      { "name": "account", "type": "address", "internalType": "address" },
+      { "name": "neededRole", "type": "bytes32", "internalType": "bytes32" }
     ]
   },
-  {
-    "name": "AdminCannotBeZero",
-    "type": "error",
-    "inputs": []
-  },
+  { "name": "AdminCannotBeZero", "type": "error", "inputs": [] },
   {
     "name": "ConsolidationRequestsLimitExceeded",
     "type": "error",
     "inputs": [
-      {
-        "name": "requestsCount",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "remainingLimit",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
+      { "name": "requestsCount", "type": "uint256", "internalType": "uint256" },
+      { "name": "remainingLimit", "type": "uint256", "internalType": "uint256" }
     ]
   },
-  {
-    "name": "DSMDepositsPaused",
-    "type": "error",
-    "inputs": []
-  },
+  { "name": "DSMDepositsPaused", "type": "error", "inputs": [] },
   {
     "name": "EmptyGroup",
     "type": "error",
     "inputs": [
-      {
-        "name": "groupIndex",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
+      { "name": "groupIndex", "type": "uint256", "internalType": "uint256" }
     ]
   },
-  {
-    "name": "FeeRefundFailed",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "IndexOutOfRange",
-    "type": "error",
-    "inputs": []
-  },
+  { "name": "FeeRefundFailed", "type": "error", "inputs": [] },
+  { "name": "IndexOutOfRange", "type": "error", "inputs": [] },
   {
     "name": "InsufficientFee",
     "type": "error",
     "inputs": [
-      {
-        "name": "feeRequired",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "passedValue",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
+      { "name": "feeRequired", "type": "uint256", "internalType": "uint256" },
+      { "name": "passedValue", "type": "uint256", "internalType": "uint256" }
     ]
   },
-  {
-    "name": "InvalidPubkeyLength",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "InvalidSlot",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "LidoDepositsPaused",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "LimitExceeded",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "PauseUntilMustBeInFuture",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "PausedExpected",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "ResumedExpected",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "RootNotFound",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "TooLargeFrameDuration",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "TooLargeItemsPerFrame",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "TooLargeMaxLimit",
-    "type": "error",
-    "inputs": []
-  },
+  { "name": "InvalidPubkeyLength", "type": "error", "inputs": [] },
+  { "name": "InvalidSlot", "type": "error", "inputs": [] },
+  { "name": "LidoDepositsPaused", "type": "error", "inputs": [] },
+  { "name": "LimitExceeded", "type": "error", "inputs": [] },
+  { "name": "PauseUntilMustBeInFuture", "type": "error", "inputs": [] },
+  { "name": "PausedExpected", "type": "error", "inputs": [] },
+  { "name": "ResumedExpected", "type": "error", "inputs": [] },
+  { "name": "RootNotFound", "type": "error", "inputs": [] },
+  { "name": "TooLargeFrameDuration", "type": "error", "inputs": [] },
+  { "name": "TooLargeItemsPerFrame", "type": "error", "inputs": [] },
+  { "name": "TooLargeMaxLimit", "type": "error", "inputs": [] },
   {
     "name": "ZeroArgument",
     "type": "error",
-    "inputs": [
-      {
-        "name": "name",
-        "type": "string",
-        "internalType": "string"
-      }
-    ]
+    "inputs": [{ "name": "name", "type": "string", "internalType": "string" }]
   },
-  {
-    "name": "ZeroFrameDuration",
-    "type": "error",
-    "inputs": []
-  },
-  {
-    "name": "ZeroPauseDuration",
-    "type": "error",
-    "inputs": []
-  },
+  { "name": "ZeroFrameDuration", "type": "error", "inputs": [] },
+  { "name": "ZeroPauseDuration", "type": "error", "inputs": [] },
   {
     "name": "ConsolidationRequestsLimitSet",
     "type": "event",
@@ -243,12 +125,7 @@
     ],
     "anonymous": false
   },
-  {
-    "name": "Resumed",
-    "type": "event",
-    "inputs": [],
-    "anonymous": false
-  },
+  { "name": "Resumed", "type": "event", "inputs": [], "anonymous": false },
   {
     "name": "RoleAdminChanged",
     "type": "event",
@@ -328,169 +205,91 @@
     "name": "ADD_CONSOLIDATION_REQUEST_ROLE",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
     "stateMutability": "view"
   },
   {
     "name": "BEACON_ROOTS",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
     "stateMutability": "view"
   },
   {
     "name": "CONSOLIDATION_LIMIT_POSITION",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
     "stateMutability": "view"
   },
   {
     "name": "DEFAULT_ADMIN_ROLE",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
     "stateMutability": "view"
   },
   {
     "name": "EXIT_LIMIT_MANAGER_ROLE",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
     "stateMutability": "view"
   },
   {
     "name": "GI_FIRST_VALIDATOR_CURR",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "GIndex"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "GIndex" }],
     "stateMutability": "view"
   },
   {
     "name": "GI_FIRST_VALIDATOR_PREV",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "GIndex"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "GIndex" }],
     "stateMutability": "view"
   },
   {
     "name": "GI_PUBKEY_WC_PARENT",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "GIndex"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "GIndex" }],
     "stateMutability": "view"
   },
   {
     "name": "GI_STATE_ROOT",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "GIndex"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "GIndex" }],
     "stateMutability": "view"
   },
   {
     "name": "PAUSE_INFINITELY",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
     "stateMutability": "view"
   },
   {
     "name": "PAUSE_ROLE",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
     "stateMutability": "view"
   },
   {
     "name": "PIVOT_SLOT",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint64",
-        "internalType": "uint64"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "uint64", "internalType": "uint64" }],
     "stateMutability": "view"
   },
   {
     "name": "RESUME_ROLE",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
     "stateMutability": "view"
   },
   {
@@ -515,11 +314,7 @@
                 "type": "bytes32[]",
                 "internalType": "bytes32[]"
               },
-              {
-                "name": "pubkey",
-                "type": "bytes",
-                "internalType": "bytes"
-              },
+              { "name": "pubkey", "type": "bytes", "internalType": "bytes" },
               {
                 "name": "validatorIndex",
                 "type": "uint256",
@@ -530,11 +325,7 @@
                 "type": "uint64",
                 "internalType": "uint64"
               },
-              {
-                "name": "slot",
-                "type": "uint64",
-                "internalType": "uint64"
-              },
+              { "name": "slot", "type": "uint64", "internalType": "uint64" },
               {
                 "name": "proposerIndex",
                 "type": "uint64",
@@ -592,93 +383,45 @@
     "name": "getResumeSinceTimestamp",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
     "stateMutability": "view"
   },
   {
     "name": "getRoleAdmin",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" }
     ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
     "stateMutability": "view"
   },
   {
     "name": "getRoleMember",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      },
-      {
-        "name": "index",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "index", "type": "uint256", "internalType": "uint256" }
     ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "address", "internalType": "address" }],
     "stateMutability": "view"
   },
   {
     "name": "getRoleMemberCount",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" }
     ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "uint256" }],
     "stateMutability": "view"
   },
   {
     "name": "getRoleMembers",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      }
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" }
     ],
     "outputs": [
-      {
-        "name": "",
-        "type": "address[]",
-        "internalType": "address[]"
-      }
+      { "name": "", "type": "address[]", "internalType": "address[]" }
     ],
     "stateMutability": "view"
   },
@@ -686,16 +429,8 @@
     "name": "grantRole",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      },
-      {
-        "name": "account",
-        "type": "address",
-        "internalType": "address"
-      }
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "account", "type": "address", "internalType": "address" }
     ],
     "outputs": [],
     "stateMutability": "nonpayable"
@@ -704,48 +439,24 @@
     "name": "hasRole",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      },
-      {
-        "name": "account",
-        "type": "address",
-        "internalType": "address"
-      }
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "account", "type": "address", "internalType": "address" }
     ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
     "stateMutability": "view"
   },
   {
     "name": "isPaused",
     "type": "function",
     "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
     "stateMutability": "view"
   },
   {
     "name": "pauseFor",
     "type": "function",
     "inputs": [
-      {
-        "name": "_duration",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
+      { "name": "_duration", "type": "uint256", "internalType": "uint256" }
     ],
     "outputs": [],
     "stateMutability": "nonpayable"
@@ -767,11 +478,7 @@
     "name": "renounceRole",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      },
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
       {
         "name": "callerConfirmation",
         "type": "address",
@@ -792,16 +499,8 @@
     "name": "revokeRole",
     "type": "function",
     "inputs": [
-      {
-        "name": "role",
-        "type": "bytes32",
-        "internalType": "bytes32"
-      },
-      {
-        "name": "account",
-        "type": "address",
-        "internalType": "address"
-      }
+      { "name": "role", "type": "bytes32", "internalType": "bytes32" },
+      { "name": "account", "type": "address", "internalType": "address" }
     ],
     "outputs": [],
     "stateMutability": "nonpayable"
@@ -833,19 +532,37 @@
     "name": "supportsInterface",
     "type": "function",
     "inputs": [
-      {
-        "name": "interfaceId",
-        "type": "bytes4",
-        "internalType": "bytes4"
-      }
+      { "name": "interfaceId", "type": "bytes4", "internalType": "bytes4" }
     ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
+    "outputs": [{ "name": "", "type": "bool", "internalType": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "CONSOLIDATION_LIMIT_MANAGER_ROLE",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "bytes32", "internalType": "bytes32" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_VALIDATORS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GI_VALIDATORS_PRE_GLOAS",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint256", "internalType": "GIndex" }],
+    "stateMutability": "view"
+  },
+  {
+    "name": "GLOAS_SLOT",
+    "type": "function",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "uint64", "internalType": "uint64" }],
     "stateMutability": "view"
   }
 ]

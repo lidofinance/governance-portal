@@ -209,11 +209,15 @@ export const CSModule: ChainAddressMap = {
 };
 
 export const CSVerifier: ChainAddressMap = {
-  [CHAINS.Mainnet]: '0xfce7aB839e55de77730716D05b3553e45ab3A5Ba',
+  [CHAINS.Mainnet]: '0x8F54FaEEc3801c20Dc04ab8380E9dfd01f68c96F',
   [CHAINS.Hoodi]: '0xC96406b0eADdAC5708aFCa04DcCA67BAdC9642Fd',
 };
 
 export const CSVerifierLegacy: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0xfce7aB839e55de77730716D05b3553e45ab3A5Ba',
+};
+
+export const CSVerifierOld: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xdC5FE1782B6943f318E05230d688713a560063DC',
 };
 
@@ -550,6 +554,7 @@ export const CuratedMetaRegistry: ChainAddressMap = {
 };
 
 export const ConsolidationMigrator: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x9Dc70b5A4f4F5E4AF9058C983D560564F031f1D7',
   [CHAINS.Hoodi]: '0x747d357F5b6410B80Eb63406FaC5E2A91131B4f8',
 };
 
@@ -674,8 +679,12 @@ export const TopUpGateway: ChainAddressMap = {
 };
 
 export const ConsolidationGateway: ChainAddressMap = {
-  [CHAINS.Mainnet]: '0x17be979344f2c2cC806229a532D92f8742C10462',
+  [CHAINS.Mainnet]: '0xD6f4F8877d5166f8E41213D9Bc4fA9de45e3c5ba',
   [CHAINS.Hoodi]: '0xC9991Bb865d025364BCbBd99f36e85889Fb68e69',
+};
+
+export const ConsolidationGatewayLegacy: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x17be979344f2c2cC806229a532D92f8742C10462',
 };
 
 export const CSMPermissionlessGate: ChainAddressMap = {
@@ -699,8 +708,12 @@ export const CuratedFeeOracle: ChainAddressMap = {
 };
 
 export const CuratedVerifier: ChainAddressMap = {
-  [CHAINS.Mainnet]: '0x8c9C8c8C91D6de09D256264B33E7C54794feb033',
+  [CHAINS.Mainnet]: '0x3eBBbab64306dea773d430A2934edeb1B353b203',
   [CHAINS.Hoodi]: '0x209190Ebc2Be80367a15d05e626784Eb94d6A880',
+};
+
+export const CuratedVerifierLegacy: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x8c9C8c8C91D6de09D256264B33E7C54794feb033',
 };
 
 export const CuratedVerifierOld: ChainAddressMap = {
@@ -717,8 +730,12 @@ export const LOLMultisig: ChainAddressMap = {
 };
 
 export const ValidatorExitDelayVerifier: ChainAddressMap = {
-  [CHAINS.Mainnet]: '0xbDb567672c867DB533119C2dcD4FB9d8b44EC82f',
+  [CHAINS.Mainnet]: '0xAd928b8753B35357907C092f21d27aCC0709045E',
   [CHAINS.Hoodi]: '0xa5F5A9360275390fF9728262a29384399f38d2f0',
+};
+
+export const ValidatorExitDelayVerifierLegacy: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0xbDb567672c867DB533119C2dcD4FB9d8b44EC82f',
 };
 
 export const VaultFactory: ChainAddressMap = {
@@ -758,8 +775,12 @@ export const CSM2HashConsensus: ChainAddressMap = {
 };
 
 export const CSM2Verifier: ChainAddressMap = {
-  [CHAINS.Mainnet]: '0x69b4C32a43565e768794D41b4A265F86dE61b861',
+  [CHAINS.Mainnet]: '0x2C76710BF900286623e4FcA9eAE6cA585Bd4CF54',
   [CHAINS.Hoodi]: '0xFdE0FD9aDa4E898D3b34Dd4EA3433b75f0B6dd30',
+};
+
+export const CSM2VerifierLegacy: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0x69b4C32a43565e768794D41b4A265F86dE61b861',
 };
 
 export const CSM2Ejector: ChainAddressMap = {
@@ -774,4 +795,9 @@ export const CSMCommittee: ChainAddressMap = {
 
 export const ConsolidationBus: ChainAddressMap = {
   [CHAINS.Mainnet]: '0xd907ce33b4be423823d1cffe80bd147e8b8554c8',
+};
+
+export const RewardsShareWrapgateFactory: ChainAddressMap = {
+  [CHAINS.Mainnet]: '0xDDBA0243f1e46283A67EAAa50f08672e739D363B',
+  [CHAINS.Hoodi]: '0x8F85aE8708d82603E3876e52A5bCdf8A2e4257eA',
 };

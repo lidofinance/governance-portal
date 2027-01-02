@@ -281,16 +281,6 @@ const flattenIndividualVotes = (voteEvents) => {
   return individualVotes;
 };
 
-const isCastVoteMoreRecent = (candidate, existing) => {
-  if (candidate.blockNumber > existing.blockNumber) {
-    return true;
-  }
-  if (candidate.blockNumber === existing.blockNumber) {
-    return (candidate.transactionIndex ?? 0) > (existing.transactionIndex ?? 0);
-  }
-  return false;
-};
-
 const collectVoteEventsDiffs = async (
   voteId,
   voteData,
@@ -350,11 +340,7 @@ const collectVoteEventsDiffs = async (
   const latestByVoter = new Map();
 
   for (const event of castVoteData.castVoteEvents) {
-    const key = event.args.voter.toLowerCase();
-    const existing = latestByVoter.get(key);
-    if (!existing || isCastVoteMoreRecent(event, existing)) {
-      latestByVoter.set(key, event);
-    }
+    latestByVoter.set(event.args.voter.toLowerCase(), event);
   }
 
   for (const [voter, raw] of latestByVoter) {

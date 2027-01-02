@@ -80,7 +80,7 @@ export const VoterItem = ({
               ) : (
                 <>
                   <Identicon address={voter} diameter={20} />
-                  <AddressLabel>
+                  <AddressLabel $isEns={!!ensMap?.[voter]}>
                     {ensMap?.[voter] ?? trimAddress(voter, 4)}
                   </AddressLabel>
                 </>

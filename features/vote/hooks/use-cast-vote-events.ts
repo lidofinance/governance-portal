@@ -31,15 +31,17 @@ export const useCastVoteEvents = (
         voteTimeSecs: voteTime,
         latestBlock,
       });
-      const toBlock =
-        voteEndBlock < latestBlock.number ? voteEndBlock : latestBlock.number;
+      const isEnded = voteEndBlock < latestBlock.number;
 
       return getCastVoteEvents({
         votingContractAddress,
         client: rpcProvider,
         voteId: BigInt(vote.id),
         fromBlock: vote.snapshotBlock,
-        toBlock,
+        toBlock: isEnded ? voteEndBlock : latestBlock.number,
+        // Without the block, an RPC node behind the logs returns old voter states.
+        // An ended vote has final states, and its end block needs an archive node.
+        stateBlock: isEnded ? undefined : latestBlock.number,
       });
     },
   });

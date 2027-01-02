@@ -8,10 +8,12 @@ import { formatEther, isAddress } from 'viem';
 import { topUpWithLimitsAbi } from 'abi/generated/TopUpWithLimits';
 import { MotionDescriptionProps } from '../types';
 import { AddressPopInline } from 'shared/components/address-pop-inline';
+import { WrapgateNotice } from '../../wrapgate-notice';
 
 export const TopUpWithLimits = ({
   callData,
   motionType,
+  motionId,
 }: MotionDescriptionProps<typeof topUpWithLimitsAbi>) => {
   const { data: allowedRecipientMap } = useRecipientMapAll({
     registryType: motionType,
@@ -40,6 +42,13 @@ export const TopUpWithLimits = ({
             <AddressPopInline address={address} /> with{' '}
             {Number(formatEther(callData[1][i])).toLocaleString('en-EN')}{' '}
             {token.label}
+            <WrapgateNotice
+              address={address}
+              batchAddresses={callData[0]}
+              tokenLabel={token.label}
+              testId={`${motionId}-${i}`}
+              isInline
+            />
           </div>
         );
       })}
